@@ -526,6 +526,101 @@
     .tms-best p{ font-family: var(--font-sans); font-size: 15px; line-height: 1.55;
       color: rgba(7,22,44,.86); margin: 0 0 var(--space-5); }
 
+    /* VIDEO THEATER, same as the service pages: a video card opens theater mode. The stage grows out
+       of the card's thumbnail and Vimeo plays under the PC control bar. Esc, the close button or a
+       backdrop click closes it and removes the player. */
+    .ea-theater{ position: fixed; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none; margin: 0;
+      padding: var(--space-7); border: 0; background: transparent; color: var(--pc-white); }
+    .ea-theater[open]{ display: grid; place-items: center; }
+    .ea-theater::backdrop{ background: rgba(7,22,44,0); transition: background .45s ease; }
+    .ea-theater.is-on::backdrop{ background: rgba(7,22,44,.96); }
+    .ea-stage{ width: min(1280px, calc((100vh - 200px) * 16 / 9), 100%); transform-origin: 0 0; }
+    .ea-player{ position: relative; aspect-ratio: 16 / 9; border-radius: var(--radius-lg); overflow: hidden;
+      background: var(--pc-black); box-shadow: 0 40px 120px rgba(7,22,44,.6); }
+    .ea-player iframe{ position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+    .ea-stage-cap{ display: flex; justify-content: space-between; align-items: baseline; gap: var(--space-5);
+      margin-top: var(--space-5); opacity: 0; transition: opacity .3s ease .35s; }
+    .ea-theater.is-on .ea-stage-cap{ opacity: 1; }
+    .ea-stage-cap p{ margin: 0; font-family: var(--font-serif); font-size: 26px; color: var(--pc-blue); }
+    .ea-stage-cap span{ font-size: 14px; color: var(--pc-blue); }
+    .ea-x{ position: absolute; top: var(--space-5); right: var(--space-5); width: 48px; height: 48px; display: grid;
+      place-items: center; border-radius: 50%; border: 1px solid rgba(255,255,255,.4); background: transparent;
+      color: var(--pc-white); cursor: pointer; font-size: 22px; line-height: 1; }
+    .ea-x:hover{ background: rgba(255,255,255,.12); border-color: var(--pc-white); }
+    .ea-x:focus-visible{ outline: 2px solid var(--pc-white); outline-offset: 2px; }
+
+    /* PHONES: under 640 wide (or a phone turned sideways) the theater is the whole window: no
+       dialog padding, the stage edge to edge, no player rounding or caption, and the close button
+       on a dark disc in the corner. */
+    @media (max-width: 639px), (max-height: 500px){
+      .ea-theater{ padding: 0; }
+      .ea-stage{ width: min(100%, calc(100dvh * 16 / 9)); }
+      .ea-player{ border-radius: 0; box-shadow: none; }
+      .ea-stage-cap{ display: none; }
+      .ea-x{ top: var(--space-3); right: var(--space-3); width: 44px; height: 44px; background: rgba(7,22,44,.72);
+        border-color: rgba(255,255,255,.5); }
+    }
+
+    /* PC CONTROL BAR: Vimeo plays with controls=0 and this bar drives it through the Player API.
+       The playhead is the PC Diamond; small diamonds mark chapters. It fades after 2.5s of
+       stillness while playing. Requires a Vimeo paid plan. */
+    .ea-media{ position: absolute; inset: 0; z-index: 1; }
+    .ea-media.is-idle{ cursor: none; }
+    .ea-hit{ position: absolute; inset: 0; z-index: 1; width: 100%; height: 100%; padding: 0; border: 0; background: transparent; cursor: pointer; }
+    .ea-hit:focus-visible{ outline: none; }
+    .ea-ctl{ position: absolute; left: 0; right: 0; bottom: 0; z-index: 2; container-type: inline-size;
+      padding: var(--space-8) var(--space-5) var(--space-3); color: var(--pc-white);
+      background: linear-gradient(to top, rgba(7,22,44,.88) 0%, rgba(7,22,44,.5) 55%, rgba(7,22,44,0) 100%);
+      transition: opacity .3s ease; }
+    .ea-media.is-idle .ea-ctl{ opacity: 0; pointer-events: none; }
+    .ea-track{ position: relative; height: 28px; display: flex; align-items: center; cursor: pointer; touch-action: none; margin: 0 6px; }
+    .ea-track:focus-visible{ outline: 2px solid var(--pc-white); outline-offset: 4px; border-radius: 4px; }
+    .ea-rail{ position: relative; width: 100%; height: 4px; border-radius: 2px; background: rgba(255,255,255,.26); transition: height .15s ease; }
+    .ea-track:hover .ea-rail, .is-drag .ea-rail{ height: 6px; }
+    .ea-buf, .ea-fill{ position: absolute; left: 0; top: 0; bottom: 0; width: 0; border-radius: inherit; }
+    .ea-buf{ background: rgba(255,255,255,.3); }
+    .ea-fill{ background: var(--pc-blue); }
+    .ea-tick{ position: absolute; top: 50%; width: 9px; height: 9px; margin: -4.5px 0 0 -4.5px; transform: rotate(45deg);
+      background: var(--pc-white); box-shadow: 0 0 0 2px rgba(7,22,44,.7); pointer-events: none; }
+    .ea-ph{ position: absolute; top: 50%; left: 0; width: 30px; height: 30px; margin: -15px 0 0 -15px; color: var(--pc-white);
+      filter: drop-shadow(0 2px 6px rgba(7,22,44,.55)); transition: transform .15s ease; pointer-events: none; }
+    .ea-ph svg{ display: block; width: 100%; height: 100%; fill: currentColor; }
+    .ea-track:hover .ea-ph, .is-drag .ea-ph{ transform: scale(1.2); }
+    .ea-tip{ position: absolute; bottom: 32px; left: 0; transform: translateX(-50%); white-space: nowrap; pointer-events: none;
+      background: var(--pc-white); color: var(--pc-navy); font-size: 12px; font-weight: 600; padding: 5px 10px; border-radius: 6px;
+      box-shadow: 0 6px 18px rgba(7,22,44,.3); opacity: 0; transition: opacity .15s ease; }
+    .ea-tip b{ font-variant-numeric: tabular-nums; color: var(--pc-medium-blue); margin-right: 6px; }
+    .ea-track:hover .ea-tip, .is-drag .ea-tip{ opacity: 1; }
+    .ea-row{ display: flex; align-items: center; gap: var(--space-2); margin-top: 2px; }
+    .ea-row button{ flex: none; width: 38px; height: 38px; display: grid; place-items: center; border: 0; border-radius: 50%;
+      background: transparent; color: var(--pc-white); cursor: pointer; }
+    .ea-row button:hover{ background: rgba(255,255,255,.14); }
+    .ea-row button:focus-visible{ outline: 2px solid var(--pc-white); outline-offset: 0; }
+    .ea-row button svg{ width: 20px; height: 20px; fill: currentColor; }
+    .ea-row [data-s="off"], .ea-row [data-s="pause"], .ea-row [data-s="shrink"]{ display: none; }
+    .is-playing .ea-row [data-s="play"]{ display: none; }
+    .is-playing .ea-row [data-s="pause"]{ display: block; }
+    .is-muted .ea-row [data-s="on"]{ display: none; }
+    .is-muted .ea-row [data-s="off"]{ display: block; }
+    .ea-player:fullscreen [data-s="grow"]{ display: none; }
+    .ea-player:fullscreen [data-s="shrink"]{ display: block; }
+    .ea-player:fullscreen{ border-radius: 0; }
+    .ea-time{ flex: none; font-size: 13px; font-weight: 500; font-variant-numeric: tabular-nums; margin-left: var(--space-1); }
+    .ea-chn{ flex: 1; min-width: 0; font-size: 13px; color: var(--pc-light-blue); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .ea-chn::before{ content: "\00B7"; margin: 0 var(--space-2); color: rgba(255,255,255,.5); }
+    @container (max-width: 520px){
+      .ea-chn{ visibility: hidden; }
+      .ea-ctl{ padding: var(--space-6) var(--space-2) var(--space-1); }
+      .ea-row button{ width: 32px; height: 32px; }
+      .ea-row button svg{ width: 17px; height: 17px; }
+      .ea-ph{ width: 24px; height: 24px; margin: -12px 0 0 -12px; }
+    }
+    @media (prefers-reduced-motion: reduce){
+      .ea-theater::backdrop, .ea-stage-cap, .ea-ctl, .ea-rail, .ea-ph, .ea-tip{ transition: none; }
+    }
+
+    .ea-chn:empty{ display: none; }
+
     /* ---- videos ---- */
     .tms-reel{ display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: var(--space-6) var(--space-5); }
     .tms-vid{ display: block; text-decoration: none; color: inherit; }
@@ -686,6 +781,24 @@
 
 
 <body>
+  <!-- PC Diamond: PC_Logomark-Navy-Diamond.svg, paths unchanged, fill set by currentColor.
+       The playhead on the video control bar. -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <symbol id="pc-diamond" viewBox="36 36 216 216">
+      <path d="M182,160.5c-4.6-2.5-6.3-6.9-6.3-15.9s1.9-15.1,6.9-17.5c2.5-1.2,6.1-1.7,13.6-1.7h12s25.3,0,25.3,0l-89.4-89.4-108,108,108,108,89.5-89.5h-36c-9.8,0-12.4-.4-15.5-2.1ZM166.7,160.9c-2.5,1.3-6.1,1.7-13.6,1.7h-24v12.1h-14.9v-49.2h37.6c9.8,0,12.4.4,15.5,2.1,4.6,2.5,6.3,6.9,6.3,15.9s-1.9,15.1-6.9,17.5Z"/>
+      <path d="M150.8,137.4h-21.8v13.2h21.8c6.1,0,7.9-1.3,7.9-6s-1.4-7.2-7.9-7.2Z"/>
+      <path d="M220.2,137.4h0s-21.8,0-21.8,0c-6.1,0-7.9,1.3-7.9,6s1.4,7.2,7.9,7.2h4.7s31.9,0,31.9,0v10.3l16.9-16.9-16.9-16.9v10.3h-14.9Z"/>
+    </symbol>
+  </svg>
+  <!-- VIDEO THEATER: opened by any video card with a data-vimeo id. The script mounts the player
+       into the stage on open and removes it on close. -->
+  <dialog class="ea-theater" id="ea-theater" aria-label="Video">
+    <button class="ea-x" type="button" data-close aria-label="Close video">&times;</button>
+    <div class="ea-stage">
+      <div class="ea-player" data-slot></div>
+      <div class="ea-stage-cap"><p data-cap></p><span>Press Esc to close</span></div>
+    </div>
+  </dialog>
   <!-- ================= HEADER ================= -->
   <header class="pcf">
     <div class="pcf-inner">
@@ -1052,7 +1165,7 @@
           <section class="tmd-panel" data-label="Videos" id="tmdPanel-videos" role="tabpanel" tabindex="-1" hidden>
             <h2 class="tmd-h2">Past Engagements</h2>
             <div class="tms-reel">
-              <a class="tms-vid" href="#">
+              <a class="tms-vid" href="https://vimeo.com/1251401696/0c60f0a0d4" data-vimeo="1251401696" data-vimeo-hash="0c60f0a0d4">
                 <span class="tms-media">
                   <img src="../assets/pc-expo.webp" alt="" loading="lazy" decoding="async" />
                   <span class="tms-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg></span>
@@ -1061,7 +1174,7 @@
                 <span class="tms-vidtype">Live &middot; Main Stage</span>
                 <span class="tms-vidtitle">2025 Land Expo Main Stage</span>
               </a>
-              <a class="tms-vid" href="#">
+              <a class="tms-vid" href="#" data-vimeo="">
                 <span class="tms-media">
                   <img src="../assets/pc-hero2.jpg" alt="" loading="lazy" decoding="async" />
                   <span class="tms-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg></span>
@@ -1070,7 +1183,7 @@
                 <span class="tms-vidtype">Live</span>
                 <span class="tms-vidtitle">2025 Land Expo Breakout Session</span>
               </a>
-              <a class="tms-vid" href="#">
+              <a class="tms-vid" href="https://vimeo.com/1251401694/4a6d7b9b32" data-vimeo="1251401694" data-vimeo-hash="4a6d7b9b32">
                 <span class="tms-media">
                   <img src="../assets/pc-culture-field.webp" alt="" loading="lazy" decoding="async" />
                   <span class="tms-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg></span>
@@ -1079,7 +1192,7 @@
                 <span class="tms-vidtype">Live</span>
                 <span class="tms-vidtitle">2024 Land Expo Main Stage</span>
               </a>
-              <a class="tms-vid" href="#">
+              <a class="tms-vid" href="#" data-vimeo="">
                 <span class="tms-media">
                   <img src="../assets/pc-hero6.jpg" alt="" loading="lazy" decoding="async" />
                   <span class="tms-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg></span>
@@ -1088,7 +1201,7 @@
                 <span class="tms-vidtype">Live / Panel</span>
                 <span class="tms-vidtitle">2024 Land Expo Breakout Session 1</span>
               </a>
-              <a class="tms-vid" href="#">
+              <a class="tms-vid" href="https://vimeo.com/1251401692/8f50b1ec50" data-vimeo="1251401692" data-vimeo-hash="8f50b1ec50">
                 <span class="tms-media">
                   <img src="../assets/pc-hero8.jpg" alt="" loading="lazy" decoding="async" />
                   <span class="tms-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg></span>
@@ -1097,7 +1210,7 @@
                 <span class="tms-vidtype">Live</span>
                 <span class="tms-vidtitle">2024 Land Expo Breakout Session 2</span>
               </a>
-              <a class="tms-vid" href="#">
+              <a class="tms-vid" href="#" data-vimeo="">
                 <span class="tms-media">
                   <img src="../assets/pc-legacy-field.webp" alt="" loading="lazy" decoding="async" />
                   <span class="tms-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg></span>
@@ -1106,7 +1219,7 @@
                 <span class="tms-vidtype">Live / Panel</span>
                 <span class="tms-vidtitle">2023 Land Expo Breakout Session 1</span>
               </a>
-              <a class="tms-vid" href="#">
+              <a class="tms-vid" href="#" data-vimeo="">
                 <span class="tms-media">
                   <img src="../assets/pc-hero9.jpg" alt="" loading="lazy" decoding="async" />
                   <span class="tms-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg></span>
@@ -1115,7 +1228,7 @@
                 <span class="tms-vidtype">Live</span>
                 <span class="tms-vidtitle">2023 Land Expo Breakout Session 2</span>
               </a>
-              <a class="tms-vid" href="#">
+              <a class="tms-vid" href="https://vimeo.com/1251401693/399ee853d5" data-vimeo="1251401693" data-vimeo-hash="399ee853d5">
                 <span class="tms-media">
                   <img src="../assets/pc-trip-silos.jpg" alt="" loading="lazy" decoding="async" />
                   <span class="tms-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg></span>
@@ -1124,7 +1237,7 @@
                 <span class="tms-vidtype">Live</span>
                 <span class="tms-vidtitle">2022 Land Expo Main Stage</span>
               </a>
-              <a class="tms-vid" href="#">
+              <a class="tms-vid" href="https://vimeo.com/1251394095" data-vimeo="1251394095">
                 <span class="tms-media">
                   <img src="../assets/farmland_fundamentals.png" alt="" loading="lazy" decoding="async" />
                   <span class="tms-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg></span>
@@ -1133,7 +1246,7 @@
                 <span class="tms-vidtype">Studio</span>
                 <span class="tms-vidtitle">PC Edu Ep. 1: &ldquo;$4 Trillion Asset Class&rdquo;</span>
               </a>
-              <a class="tms-vid" href="#">
+              <a class="tms-vid" href="https://vimeo.com/1251394094" data-vimeo="1251394094">
                 <span class="tms-media">
                   <img src="../assets/pc-heritage-cap.png" alt="" loading="lazy" decoding="async" />
                   <span class="tms-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg></span>
@@ -1617,6 +1730,7 @@
     <span>Auction Alerts</span>
   </button>
 
+  <script src="https://cdn.jsdelivr.net/npm/@vimeo/player@2.20.1/dist/player.min.js"></script>
   <script>
     // Mega-menu nav built from the real IA. "The Company" panel carries three
     // affiliation badges on the right (this tab only).
@@ -1966,6 +2080,202 @@
       }
       narrowCheck();
       window.addEventListener("resize", narrowCheck);
+    })();
+
+    // Video: theater mode with the PC control bar (same as the service pages). Each .tms-vid card
+    // carries its Vimeo id in data-vimeo; a card with no id does nothing yet.
+    (function(){
+      var dlg = document.getElementById("ea-theater");
+      var opens = document.querySelectorAll(".tms-vid");
+      if(!dlg || !opens.length) return;
+      var VID = "", HASH = "", TITLE = "";
+      var LEN = 1;          // replaced by the real duration as soon as Vimeo reports it
+      var CHAPTERS = [];    // none: the control bar then shows no chapter ticks or label
+      var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      var stage = dlg.querySelector(".ea-stage"), slot = dlg.querySelector("[data-slot]"), media = null;
+      function fmt(s){ s = Math.round(s); return Math.floor(s / 60) + ":" + ("0" + (s % 60)).slice(-2); }
+      function chapterAt(t){ for(var i = CHAPTERS.length - 1; i >= 0; i--){ if(t >= CHAPTERS[i].t) return CHAPTERS[i]; } return CHAPTERS[0] || { t: 0, l: "" }; }
+      var ICON = {
+        play:   '<svg data-s="play" viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5z"/></svg>',
+        pause:  '<svg data-s="pause" viewBox="0 0 24 24"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>',
+        on:     '<svg data-s="on" viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3A4.5 4.5 0 0 0 14 8v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg>',
+        off:    '<svg data-s="off" viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.6 3 2.7-2.7-1.4-1.4-2.7 2.7-2.7-2.7-1.4 1.4 2.7 2.7-2.7 2.7 1.4 1.4 2.7-2.7 2.7 2.7 1.4-1.4z"/></svg>',
+        grow:   '<svg data-s="grow" viewBox="0 0 24 24"><path d="M4 4h6v2H6v4H4zm10 0h6v6h-2V6h-4zM4 14h2v4h4v2H4zm14 0h2v6h-6v-2h4z"/></svg>',
+        shrink: '<svg data-s="shrink" viewBox="0 0 24 24"><path d="M8 4h2v6H4V8h4zm6 0h2v4h4v2h-6zM4 14h6v6H8v-4H4zm10 0h6v2h-4v4h-2z"/></svg>'
+      };
+
+      // Mount the Vimeo iframe in the stage. With the Player API loaded it plays under the
+      // PC control bar; without it, under Vimeo's own controls. Returns the element to focus.
+      function mount(){
+        var brand = !!(window.Vimeo && window.Vimeo.Player);
+        var f = document.createElement("iframe");
+        f.src = "https://player.vimeo.com/video/" + VID + "?autoplay=1&dnt=1" + (HASH ? "&h=" + HASH : "") + (brand ? "&controls=0&title=0&byline=0&portrait=0" : "");
+        f.title = TITLE;
+        f.allow = "autoplay; fullscreen; picture-in-picture";
+        f.setAttribute("allowfullscreen", "");
+        f.referrerPolicy = "strict-origin-when-cross-origin";
+        media = f;
+        if(brand){ media = document.createElement("div"); media.className = "ea-media"; media.appendChild(f); }
+        slot.appendChild(media);
+        return brand ? pcBar(media, new window.Vimeo.Player(f)) : null;
+      }
+
+      function pcBar(media, api){
+        var hit = document.createElement("button");
+        hit.type = "button"; hit.className = "ea-hit"; hit.tabIndex = -1; hit.setAttribute("aria-hidden", "true");
+        var bar = document.createElement("div");
+        bar.className = "ea-ctl";
+        bar.innerHTML =
+          '<div class="ea-track" role="slider" tabindex="0" aria-label="Seek" aria-valuemin="0">' +
+            '<div class="ea-rail"><span class="ea-buf"></span><span class="ea-fill"></span></div>' +
+            '<span class="ea-ph" aria-hidden="true"><svg><use href="#pc-diamond"/></svg></span>' +
+            '<span class="ea-tip" aria-hidden="true"></span>' +
+          '</div>' +
+          '<div class="ea-row">' +
+            '<button type="button" data-k="play" aria-label="Play">' + ICON.play + ICON.pause + '</button>' +
+            '<button type="button" data-k="mute" aria-label="Mute">' + ICON.on + ICON.off + '</button>' +
+            '<span class="ea-time"></span><span class="ea-chn"></span>' +
+            '<button type="button" data-k="fs" aria-label="Full screen">' + ICON.grow + ICON.shrink + '</button>' +
+          '</div>';
+        media.appendChild(hit);
+        media.appendChild(bar);
+        var track = bar.querySelector(".ea-track"), rail = bar.querySelector(".ea-rail"),
+            fill = bar.querySelector(".ea-fill"), buf = bar.querySelector(".ea-buf"),
+            ph = bar.querySelector(".ea-ph"), tip = bar.querySelector(".ea-tip"),
+            time = bar.querySelector(".ea-time"), chn = bar.querySelector(".ea-chn"),
+            bPlay = bar.querySelector('[data-k="play"]'), bMute = bar.querySelector('[data-k="mute"]'),
+            bFs = bar.querySelector('[data-k="fs"]');
+        var dur = LEN, cur = 0, playing = false, drag = false, idle = 0;
+        CHAPTERS.slice(1).forEach(function(c){
+          var k = document.createElement("span"); k.className = "ea-tick"; k.setAttribute("data-t", c.t); rail.appendChild(k);
+        });
+        function ticks(){ rail.querySelectorAll(".ea-tick").forEach(function(k){ k.style.left = (k.getAttribute("data-t") / dur * 100) + "%"; }); }
+        function render(t){
+          var f = Math.max(0, Math.min(1, t / dur)) * 100;
+          fill.style.width = f + "%";
+          ph.style.left = f + "%";
+          time.textContent = fmt(t) + " / " + fmt(dur);
+          var c = chapterAt(t);
+          chn.textContent = c.l;
+          track.setAttribute("aria-valuemax", Math.round(dur));
+          track.setAttribute("aria-valuenow", Math.round(t));
+          track.setAttribute("aria-valuetext", fmt(t) + " of " + fmt(dur) + (c.l ? ", " + c.l : ""));
+        }
+        function at(e){ var r = track.getBoundingClientRect(); return Math.max(0, Math.min(1, (e.clientX - r.left) / r.width)) * dur; }
+        function seek(t){ cur = Math.max(0, Math.min(dur - 0.5, t)); render(cur); api.setCurrentTime(cur); }
+        function muted(m){ media.classList.toggle("is-muted", m); bMute.setAttribute("aria-label", m ? "Unmute" : "Mute"); }
+        function state(on){ playing = on; media.classList.toggle("is-playing", on); bPlay.setAttribute("aria-label", on ? "Pause" : "Play"); wake(); }
+        function wake(){
+          media.classList.remove("is-idle");
+          clearTimeout(idle);
+          if(playing && !drag && !bar.contains(document.activeElement)) idle = setTimeout(function(){ media.classList.add("is-idle"); }, 2500);
+        }
+        function toggle(){ playing ? api.pause() : api.play(); }
+        ticks(); render(cur);
+        api.getDuration().then(function(d){ if(d){ dur = d; ticks(); render(cur); } });
+        api.getMuted().then(muted);
+        api.on("timeupdate", function(d){ if(drag) return; cur = d.seconds; if(d.duration) dur = d.duration; render(cur); });
+        api.on("progress", function(d){ buf.style.width = (d.percent * 100) + "%"; });
+        api.on("play", function(){ state(true); });
+        api.on("pause", function(){ state(false); });
+        api.on("ended", function(){ state(false); });
+        api.on("volumechange", function(){ api.getMuted().then(muted); });
+        hit.addEventListener("click", toggle);
+        bPlay.addEventListener("click", toggle);
+        bMute.addEventListener("click", function(){ api.getMuted().then(function(m){ api.setMuted(!m); if(m) api.setVolume(1); }); });
+        bFs.addEventListener("click", function(){
+          if(document.fullscreenElement) document.exitFullscreen();
+          else if(slot.requestFullscreen) slot.requestFullscreen();
+        });
+        track.addEventListener("pointerdown", function(e){
+          drag = true; track.setPointerCapture(e.pointerId); bar.classList.add("is-drag"); render(cur = at(e));
+        });
+        track.addEventListener("pointermove", function(e){
+          var t = at(e), r = track.getBoundingClientRect();
+          tip.style.left = Math.max(80, Math.min(r.width - 80, e.clientX - r.left)) + "px";
+          tip.innerHTML = "<b>" + fmt(t) + "</b>" + chapterAt(t).l;
+          if(drag) render(cur = t);
+        });
+        function end(){ if(!drag) return; drag = false; bar.classList.remove("is-drag"); seek(cur); wake(); }
+        track.addEventListener("pointerup", end);
+        track.addEventListener("pointercancel", end);
+        track.addEventListener("keydown", function(e){
+          var k = e.key, t = null;
+          if(k === "ArrowRight" || k === "ArrowUp") t = cur + 5;
+          else if(k === "ArrowLeft" || k === "ArrowDown") t = cur - 5;
+          else if(k === "PageUp") t = cur + 30;
+          else if(k === "PageDown") t = cur - 30;
+          else if(k === "Home") t = 0;
+          else if(k === "End") t = dur - 1;
+          else if(k === " " || k === "Enter"){ e.preventDefault(); toggle(); return; }
+          if(t === null) return;
+          e.preventDefault(); seek(t);
+        });
+        media.addEventListener("pointermove", wake);
+        media.addEventListener("focusin", wake);
+        media.addEventListener("focusout", function(){ setTimeout(wake, 0); });
+        return bPlay;
+      }
+
+      // Open: the stage grows out of the card's thumbnail while the backdrop fades to PC Black.
+      function open(src){
+        VID = src.getAttribute("data-vimeo");
+        HASH = src.getAttribute("data-vimeo-hash") || "";
+        TITLE = (src.querySelector(".tms-vidtitle") || {}).textContent || "Video";
+        dlg.setAttribute("aria-label", TITLE);
+        dlg.querySelector("[data-cap]").textContent = TITLE;
+        var from = (src.querySelector(".tms-media") || src).getBoundingClientRect();
+        dlg.showModal();
+        var to = stage.getBoundingClientRect();
+        if(!reduce){
+          stage.style.transition = "none";
+          stage.style.transform = "translate(" + (from.left - to.left) + "px," + (from.top - to.top) + "px) scale(" + (from.width / to.width) + ")";
+          stage.offsetWidth;
+          stage.style.transition = "transform .55s cubic-bezier(.2,.7,.2,1)";
+          stage.style.transform = "none";
+        }
+        requestAnimationFrame(function(){ dlg.classList.add("is-on"); });
+        mount();
+        setTimeout(function(){ dlg.querySelector("[data-close]").focus(); }, 50);
+      }
+      opens.forEach(function(b){
+        b.addEventListener("click", function(e){
+          e.preventDefault();
+          if(b.getAttribute("data-vimeo")) open(b);
+        });
+      });
+      // Close: the button, Esc, or a click on the backdrop. The player is removed.
+      dlg.querySelector("[data-close]").addEventListener("click", function(){ dlg.close(); });
+      dlg.addEventListener("click", function(e){ if(e.target === dlg) dlg.close(); });
+      dlg.addEventListener("close", function(){
+        dlg.classList.remove("is-on");
+        if(media){ media.remove(); media = null; }
+      });
+    })();
+
+    // Video card thumbnails and lengths come from Vimeo (oEmbed) for every card with a data-vimeo
+    // id (an unlisted video also carries its data-vimeo-hash). The placeholder image and length stay in place until Vimeo answers, and for good if it
+    // does not (a private video, or no connection).
+    (function(){
+      var cards = document.querySelectorAll(".tms-vid[data-vimeo]");
+      function fmt(s){ s = Math.round(s); return Math.floor(s / 60) + ":" + ("0" + (s % 60)).slice(-2); }
+      cards.forEach(function(card){
+        var id = card.getAttribute("data-vimeo"), hash = card.getAttribute("data-vimeo-hash");
+        if(!id || !window.fetch) return;
+        fetch("https://vimeo.com/api/oembed.json?width=960&url=" + encodeURIComponent("https://vimeo.com/" + id + (hash ? "/" + hash : "")))
+          .then(function(r){ return r.ok ? r.json() : Promise.reject(); })
+          .then(function(d){
+            var img = card.querySelector(".tms-media img");
+            if(img && d.thumbnail_url){ img.src = d.thumbnail_url; }
+            var dur = card.querySelector(".tms-dur");
+            if(dur && d.duration){
+              var sr = dur.querySelector(".sr-only");
+              dur.textContent = fmt(d.duration);
+              if(sr) dur.insertBefore(sr, dur.firstChild);
+            }
+          })
+          .catch(function(){});
+      });
     })();
   </script>
 </body>
