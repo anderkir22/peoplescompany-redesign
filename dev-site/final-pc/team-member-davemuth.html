@@ -1,0 +1,1970 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta name="robots" content="noindex, nofollow, noarchive, nosnippet" />
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Peoples Company · Final (PC) · Dave Muth, PhD, Vice President</title>
+  <meta name="description" content="Dave Muth, PhD, Vice President of Peoples Company and keynote speaker. Bio, signature speaking topics, past engagements, contact form and contact." />
+
+  <!-- Fonts: EB Garamond (display serif) + Inter (UI / body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Single source of truth for the final PC direction -->
+  <link href="pc.css?v=20261106a" rel="stylesheet" />
+
+  <!-- ================= TEAM MEMBER PREMIUM (speaker) =================
+     The team-member page plus a speaker layer. Any [data-goto] control opens the tab it names; a
+     [data-topic] one also preselects that talk in the booking form. -->
+  <style>
+    /* Team member (tmd-). Page-local only; everything shared is pc.css. */
+    .tmd{ background: var(--pc-white); }
+    .tmd-wrap{ max-width: var(--site); margin: 0 auto; padding: 0 var(--rail); }
+
+    /* ---- breadcrumb ---- */
+    .tmd-crumb{ padding: var(--space-5) 0 0; font-size: 13px; color: rgba(7,22,44,.62); }
+    .tmd-crumb a{ color: rgba(7,22,44,.62); text-decoration: none; }
+    .tmd-crumb a:hover{ color: var(--pc-navy); text-decoration: underline; }
+    .tmd-crumb span{ margin: 0 8px; }
+
+    /* ---- identity band ---- */
+    /* CONTAINED DARK BAND, not a bleed: the band is a panel inside .tmd-wrap with its own radius,
+       so the color stops at the site measure on both sides. */
+    .tmd-id{ display: grid; grid-template-columns: 241px minmax(0,1fr) auto;
+      gap: var(--space-6); align-items: start; margin: var(--space-4) 0 0;
+      /* 40px is off the spacing scale on purpose: an even inset on all four sides. It is also the
+         band's height control: band = portrait + 2 x this. */
+      --tmd-band-pad: 40px;
+      padding: var(--tmd-band-pad); border: 0;
+      border-radius: var(--radius-md);
+      background: linear-gradient(118deg, var(--pc-black) 0%, var(--pc-navy) 100%); }
+    /* SQUARE, the finder cards' 1:1, so the CMS crops each headshot once. The portrait is the
+       tallest child and sets the band's height. */
+    .tmd-portrait{ width: 241px; aspect-ratio: 1 / 1; border-radius: var(--radius-md);
+      overflow: hidden; box-shadow: 0 0 0 1px rgba(215,239,251,.45);
+      /* NO-HEADSHOT FALLBACK: PC's contact placeholder is this box's background, behind the <img>,
+         so it needs no JS. The CMS should also emit the placeholder URL as the img src when the
+         photo field is empty, so alt text stays correct. */
+      --tmd-portrait-fallback:
+        url("https://peoples-listings.nyc3.digitaloceanspaces.com/contacts/0bEVuGyMjZEE3mMGupnfGoU9OGiNvyobum2f3nAc.jpg");
+      background: var(--pc-light-blue) var(--tmd-portrait-fallback) center / cover no-repeat; }
+    /* object-position: center top matches .tm-ph on team.html - a square crop of a tall
+       photograph has to be anchored to the top or it takes the chin and loses the head. */
+    .tmd-portrait img{ width: 100%; height: 100%; object-fit: cover; display: block;
+      object-position: center top; }
+
+    /* BOTTOM-ALIGNED CONTACT BLOCK: the copy column stretches to the portrait's height (align-self
+       here, not align-items on .tmd-id, which would break the portrait's 1:1) and margin-top: auto
+       pushes the contact block to the bottom. */
+    .tmd-idmain{ min-width: 0; padding-top: 2px; align-self: stretch;
+      display: flex; flex-direction: column; }
+    /* The site H1, not a page-local size: --h1-size / 1.1 / -0.01em, same as every other
+       page's headline. Only the color is stated, and it matches the global h1 anyway. */
+    .tmd-name{ font-family: var(--font-serif); font-weight: 500; font-size: var(--h1-size);
+      line-height: 1.1; letter-spacing: -0.01em; color: var(--pc-white); margin: 0; }
+    .tmd-desig{ font-family: var(--font-sans); font-size: 17px; font-weight: 500;
+      color: rgba(215,239,251,.70); letter-spacing: .01em; }
+    .tmd-role{ font-family: var(--font-sans); font-size: 15px; font-weight: 600; letter-spacing: .08em;
+      text-transform: uppercase; color: var(--pc-blue); margin: 8px 0 0; }
+    /* The contact block is two columns: the reachable data points on the left, one per row (Office,
+       Mobile, Email), and the office address beside them on the right. */
+    /* align-items: FLEX-END, so the two columns share a bottom row. */
+    .tmd-contact{ display: flex; flex-wrap: wrap; align-items: flex-end;
+      gap: var(--space-5) var(--space-8);
+      /* auto bottom-aligns the block to the portrait; --space-4 is the minimum, so it never
+         collides with the role above. */
+      margin: var(--space-4) 0 0; margin-top: auto; }
+    .tmd-meta{ list-style: none; margin: 0; padding: 0;
+      display: flex; flex-direction: column; gap: 7px; }
+    .tmd-meta li{ display: flex; align-items: center; gap: 8px;
+      font-family: var(--font-sans); font-size: 14.5px; color: var(--pc-light-blue); }
+    .tmd-meta svg{ width: 15px; height: 15px; flex: none; fill: var(--pc-blue); opacity: 1; }
+    .tmd-meta a{ color: var(--pc-white); text-decoration: none; }
+    .tmd-meta a:hover{ color: var(--pc-blue); text-decoration: underline; }
+    .tmd-tag{ color: rgba(215,239,251,.62); font-size: 12.5px; letter-spacing: .05em;
+      text-transform: uppercase; }
+    /* font-style is reset because <address> is italic by UA default. */
+    .tmd-addr{ display: flex; align-items: flex-start; gap: 8px; font-style: normal;
+      font-family: var(--font-sans); font-size: 14.5px;
+      color: var(--pc-light-blue); margin-left: 50px; }
+    .tmd-addr svg{ width: 15px; height: 15px; flex: none; fill: var(--pc-blue); margin-top: 4px; }
+    /* The three lines are ROWS, not <br> breaks, so they share the contact list's rhythm exactly:
+       same 14.5px, same inherited 1.6 line-height, same 7px gap. */
+    .tmd-addrlines{ display: flex; flex-direction: column; gap: 7px; }
+    /* The office NAME reuses .tmd-tag, the same treatment the Office / Mobile labels carry in the
+       list beside it - one label style in the band, not two. */
+
+    /* ---- social ---- */
+    .tmd-idside{ display: flex; flex-direction: column; align-items: flex-end; gap: var(--space-4);
+      padding-top: 4px; }
+    .tmd-social{ display: flex; gap: 8px; }
+    .tmd-social a{ width: 38px; height: 38px; border-radius: var(--radius-pill);
+      display: inline-flex; align-items: center; justify-content: center;
+      border: 1px solid rgba(0,174,239,.55); color: var(--pc-light-blue); background: rgba(255,255,255,.06);
+      transition: background .18s ease, color .18s ease, border-color .18s ease; }
+    .tmd-social a:hover{ background: var(--pc-blue); border-color: var(--pc-blue); color: var(--pc-black); }
+    .tmd-social svg{ width: 17px; height: 17px; fill: currentColor; }
+
+    /* ---- two-column shell ---- */
+    /* align-items: STRETCH is load-bearing: a sticky element only travels inside its containing
+       block, so .tmd-main must run the full row height or the sub-nav unsticks when the bio panel
+       ends. */
+    .tmd-cols{ display: grid; --tmd-rail-w: 320px;
+      grid-template-columns: minmax(0,1fr) var(--tmd-rail-w);
+      gap: var(--space-8); align-items: stretch;
+      padding: var(--space-6) 0 var(--space-9); }
+    /* AN EMPTY RAIL IS NO RAIL: the guard in the script removes the rail track and the gap when the
+       record produces no rail cards. */
+    .tmd-cols.is-norail{ grid-template-columns: minmax(0,1fr); gap: 0; }
+    /* THE COPY DOES NOT WIDEN: the panel column keeps the measure it had beside the rail, off the
+       same two tokens the grid uses, so it cannot drift from the real rail width. */
+    .tmd-cols.is-norail .tmd-main{
+      max-width: calc(100% - var(--tmd-rail-w) - var(--space-8)); }
+    .tmd-main{ min-width: 0; }
+
+    /* ---- sub-nav tabs ---- */
+    /* STICKY SUB-NAV, as .ld-subbar. Its padding-top (var(--md-tab-h-peak) + 8px) is the white
+       cover above the buttons; the negative margin cancels .tmd-cols' padding-top, so change one
+       and change the other. */
+    .tmd-tabs{ position: sticky; top: var(--navH); z-index: 20;
+      display: flex; gap: var(--space-6); border-bottom: 2px solid var(--pc-light-blue);
+      background: var(--pc-white);
+      /* The PADDING is the cover: the bar's white ground fills the band down to the buttons, so
+         nothing scrolls through the space above them. */
+      margin: calc(-1 * var(--space-6)) 0 var(--space-6);
+      padding-top: calc(var(--md-tab-h-peak) + 8px);
+      overflow-x: auto; scrollbar-width: none; }
+    .tmd-tabs::-webkit-scrollbar{ display: none; }
+    .tmd-tab{ appearance: none; background: none; border: 0; cursor: pointer; white-space: nowrap;
+      font-family: var(--font-sans); font-size: 14px; font-weight: 600; letter-spacing: .07em;
+      text-transform: uppercase; color: rgba(7,22,44,.55);
+      padding: 0 0 14px; margin-bottom: -1px; border-bottom: 2px solid transparent;
+      transition: color .18s ease, border-color .18s ease; }
+    .tmd-tab:hover{ color: var(--pc-navy); }
+    .tmd-tab[aria-selected="true"]{ color: var(--pc-black); border-bottom-color: var(--pc-blue); }
+    .tmd-tab:focus-visible{ outline: 2px solid var(--pc-navy); outline-offset: 3px; }
+
+    .tmd-panel:focus{ outline: none; }
+    /* Every panel headline carries the same short PC Blue rule. */
+    .tmd-h2{ font-family: var(--font-serif); font-weight: 500; font-size: 27px; line-height: 1.2;
+      color: var(--pc-black); margin: 0 0 var(--space-4); padding-bottom: 12px;
+      position: relative; }
+    .tmd-h2::after{ content: ""; position: absolute; left: 0; bottom: 0;
+      width: 46px; height: 3px; background: var(--pc-blue); border-radius: 2px; }
+
+    /* ---- bio ---- */
+    /* Bio copy runs the FULL panel width rather than sitting on a measure cap - the panel
+       is 992px here and a 68ch cap leaves a third of it empty. */
+    .tmd-bio p{ font-family: var(--font-sans); font-size: 16.5px; line-height: 1.75;
+      color: rgba(7,22,44,.86); margin: 0 0 var(--space-4); }
+    .tmd-bio p:last-child{ margin-bottom: 0; }
+    .tmd-facts{ margin: var(--space-6) 0 0; padding: var(--space-5) 0 0;
+      border-top: 1px solid var(--pc-light-blue);
+      display: flex; flex-direction: column; gap: var(--space-5); }
+    .tmd-fact{ padding-left: var(--space-4); border-left: 3px solid var(--pc-blue); }
+    .tmd-fact h3{ font-family: var(--font-sans); font-size: 12px; font-weight: 700; letter-spacing: .1em;
+      text-transform: uppercase; color: var(--pc-navy); margin: 0 0 6px; }
+    .tmd-fact p{ font-family: var(--font-sans); font-size: 15px; line-height: 1.6;
+      color: rgba(7,22,44,.82); margin: 0; }
+
+    /* ---- testimonials: full-width stacked cards ---- */
+    .tmd-quotes{ display: flex; flex-direction: column; gap: var(--space-4); }
+    /* margin:0 is required - <figure> carries a UA default of `1em 40px`, which was eating
+       80px of the card width and doubling the gap between cards. */
+    .tmd-quote{ margin: 0; display: grid; grid-template-columns: 244px minmax(0,1fr);
+      gap: var(--space-6); align-items: start;
+      background: var(--pc-soft-white); border: 1px solid var(--pc-light-blue);
+      border-radius: var(--radius-md); padding: var(--space-6); }
+    /* Source order is quote then attribution; the grid puts the attribution in column 1. */
+    .tmd-quote blockquote{ grid-column: 2; margin: 0; font-family: var(--font-serif);
+      font-size: 21px; line-height: 1.55; color: var(--pc-black); }
+    .tmd-quote figcaption{ grid-column: 1; grid-row: 1;
+      font-family: var(--font-sans); font-size: 13.5px; line-height: 1.5;
+      color: rgba(7,22,44,.62); padding-left: var(--space-4);
+      border-left: 3px solid var(--pc-blue); }
+    .tmd-quote figcaption strong{ display: block; font-weight: 600; font-size: 15px;
+      color: var(--pc-black); margin-bottom: 3px; }
+
+    /* ---- listing cards: 3-up, two rows of three, inside the 992px panel ---- */
+    .tmd-main .lc-grid{ grid-template-columns: repeat(3, minmax(0,1fr)); }
+    .tmd-panelfoot{ margin: var(--space-6) 0 0; }
+
+    /* ---- photo gallery: two rows of three ---- */
+    .tmd-gal{ display: grid; grid-template-columns: repeat(3, minmax(0,1fr));
+      gap: var(--space-5); }
+    .tmd-gal figure{ margin: 0; }
+    .tmd-gal img{ width: 100%; aspect-ratio: 3 / 2; object-fit: cover; display: block;
+      border-radius: var(--radius-md); background: var(--pc-soft-white); }
+
+    /* ---- right rail ---- */
+    .tmd-rail{ display: flex; flex-direction: column; gap: var(--space-5); min-width: 0; }
+    /* The rail is HIDDEN, not removed: its cards migrate at 1023 and need somewhere to return to.
+       display:flex beats the UA [hidden] rule, so this rule makes the attribute bite. */
+    .tmd-rail[hidden]{ display: none; }
+    /* The rail is a color column, not three white boxes: a tinted ground, a Light Blue hairline,
+       and a PC Blue cap rule that repeats the tab underline. */
+    .tmd-rcard{ background: var(--pc-soft-white); border: 1px solid var(--pc-light-blue);
+      border-top: 3px solid var(--pc-blue);
+      border-radius: var(--radius-md); padding: var(--space-5); }
+    .tmd-rcard.is-filled{ background: var(--pc-light-blue); }
+    .tmd-rtitle{ font-family: var(--font-sans); font-size: 12px; font-weight: 700; letter-spacing: .1em;
+      text-transform: uppercase; color: var(--pc-navy); margin: 0 0 var(--space-4);
+      padding-bottom: 10px; border-bottom: 1px solid var(--pc-light-blue); }
+
+    /* contact form - lives in the panel column now, so it lays out across the measure */
+    .tmd-formlede{ font-family: var(--font-sans); font-size: 16px; line-height: 1.7;
+      color: rgba(7,22,44,.82); margin: 0 0 var(--space-5); }
+    /* No max-width: the form fills the panel measure like every other panel. */
+    .tmd-form{ display: flex; flex-direction: column; gap: var(--space-4);
+      background: var(--pc-soft-white); border: 1px solid var(--pc-light-blue);
+      border-radius: var(--radius-md); padding: var(--space-6); }
+    .tmd-frow{ display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: var(--space-4); }
+    .tmd-field{ display: flex; flex-direction: column; gap: 6px; }
+    .tmd-fsubmit{ display: flex; }
+    .tmd-fsubmit .btn{ width: auto; min-width: 200px; }
+    .tmd-form label{ font-family: var(--font-sans); font-size: 12.5px; font-weight: 600;
+      color: rgba(7,22,44,.70); }
+    .tmd-form input, .tmd-form textarea{ font-family: var(--font-sans); font-size: 14.5px;
+      color: var(--pc-black); background: var(--pc-white);
+      border: 1px solid rgba(18,64,106,.30); border-radius: var(--radius-sm);
+      padding: 10px 12px; width: 100%; }
+    .tmd-form textarea{ resize: vertical; min-height: 88px; }
+    .tmd-form input:focus, .tmd-form textarea:focus{ outline: 2px solid var(--pc-blue);
+      outline-offset: 1px; border-color: var(--pc-navy); }
+    .tmd-formnote{ font-family: var(--font-sans); font-size: 12px; line-height: 1.5;
+      color: rgba(7,22,44,.55); margin: 4px 0 0; }
+
+    /* licenses - a repeating list, never a single line: many states, many numbers */
+    .tmd-lic{ list-style: none; margin: 0; padding: 0; }
+    .tmd-lic li{ display: flex; align-items: baseline; justify-content: space-between; gap: 12px;
+      padding: 9px 0; border-bottom: 1px dashed var(--pc-light-blue); }
+    .tmd-lic li:first-child{ padding-top: 0; }
+    .tmd-lic li:last-child{ border-bottom: 0; padding-bottom: 0; }
+    .tmd-licwho{ font-family: var(--font-sans); font-size: 14px; color: var(--pc-black); }
+    .tmd-licwho small{ display: block; font-size: 12px; color: rgba(7,22,44,.55); margin-top: 1px; }
+    .tmd-licno{ font-family: var(--font-sans); font-variant-numeric: tabular-nums; font-size: 13px;
+      color: rgba(7,22,44,.72); white-space: nowrap; }
+
+    /* awards - regional and national recognition. Name over years; the names run long
+       (up to 71 characters) so they wrap rather than sitting beside a badge. */
+    .tmd-awards{ list-style: none; margin: 0; padding: 0; }
+    .tmd-awards li{ padding: 10px 0 10px 14px; position: relative;
+      border-bottom: 1px solid var(--pc-light-blue); }
+    .tmd-awards li:first-child{ padding-top: 0; }
+    .tmd-awards li:first-child::before{ top: 7px; }
+    .tmd-awards li:last-child{ border-bottom: 0; padding-bottom: 0; }
+    .tmd-awards li::before{ content: ""; position: absolute; left: 0; top: 17px;
+      width: 5px; height: 5px; border-radius: 50%; background: var(--pc-blue); }
+    .tmd-awname{ display: block; font-family: var(--font-sans); font-size: 14px; line-height: 1.4;
+      color: var(--pc-black); }
+    .tmd-awyrs{ display: block; font-family: var(--font-sans); font-size: 12.5px;
+      font-variant-numeric: tabular-nums; color: rgba(7,22,44,.55); margin-top: 2px; }
+
+    /* awards inside the bio - the panel is 992px wide, where a stacked name-over-years row left
+       most of the line empty. */
+    .tmd-awards-wide li{ display: grid; grid-template-columns: minmax(0,1fr) auto;
+      gap: var(--space-4); align-items: baseline; padding: 8px 0 8px 14px; }
+    .tmd-awards-wide li::before{ top: 15px; }
+    .tmd-awards-wide li:first-child::before{ top: 5px; }
+    .tmd-awards-wide .tmd-awname{ font-size: 15px; line-height: 1.5;
+      color: rgba(7,22,44,.82); }
+    .tmd-awards-wide .tmd-awyrs{ margin-top: 0; font-size: 13.5px; white-space: nowrap; }
+
+    /* memberships - a stacked list inside the last fact block */
+    .tmd-affil{ list-style: none; margin: 0; padding: 0; }
+    .tmd-affil li{ font-family: var(--font-sans); font-size: 15px; line-height: 1.5;
+      color: rgba(7,22,44,.82); padding: 4px 0; }
+    .tmd-fact sup{ font-size: .62em; }
+
+    /* blog stories - title and date only, five of them */
+    .tmd-posts{ list-style: none; margin: 0; padding: 0; }
+    .tmd-posts li{ padding: 11px 0; border-bottom: 1px solid var(--pc-light-blue); }
+    .tmd-posts li:first-child{ padding-top: 0; }
+    .tmd-posts li:last-child{ border-bottom: 0; padding-bottom: 0; }
+    .tmd-posts a{ display: block; font-family: var(--font-sans); font-size: 14.5px; line-height: 1.4;
+      font-weight: 500; color: var(--pc-black); text-decoration: none; }
+    .tmd-posts a:hover{ color: var(--pc-navy); text-decoration: underline; }
+    .tmd-posts time{ display: block; font-family: var(--font-sans); font-size: 12.5px;
+      color: rgba(7,22,44,.55); margin-top: 3px; }
+    .tmd-railmore{ display: inline-block; margin-top: var(--space-4); font-family: var(--font-sans);
+      font-size: 13px; font-weight: 600; letter-spacing: .05em; text-transform: uppercase;
+      color: var(--pc-navy); text-decoration: none; }
+    .tmd-railmore:hover{ text-decoration: underline; }
+
+    /* ---- responsive ---- */
+    @media (max-width: 1279px){
+      .tmd-cols{ grid-template-columns: minmax(0,1fr) 296px; gap: var(--space-6); }
+      /* KEEP THE ADDRESS BESIDE THE PHONE LIST below 1280: nowrap holds the two on one row so the
+         block bottom-aligns to the picture. The address reaches into the icons' column and clears
+         them because the icons sit at the top and the address at the bottom. */
+      .tmd-contact{ flex-wrap: nowrap; gap: var(--space-5) var(--space-6); }
+      .tmd-addr{ flex: none; margin-left: var(--space-5); }
+      /* THE LISTING GRID DROPS TO TWO ACROSS - three rows of two per panel. */
+      .tmd-panel .lc-grid{ grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 1023px){
+      /* Rail drops under the panels. The tabs still swap one panel at a time; only the
+         columns collapse, so the contact form lands directly after the active panel. */
+      .tmd-cols{ grid-template-columns: minmax(0,1fr); gap: var(--space-7); }
+      .tmd-rail{ max-width: 560px; }
+      /* ROW GAP ONLY, not the column gap: 12px pulls the icon row up under the picture
+         while the 32px between the picture and the copy is left alone. */
+      .tmd-id{ grid-template-columns: 170px minmax(0,1fr); row-gap: var(--space-3); }
+      .tmd-portrait{ width: 170px; }
+      /* THE COPY COLUMN SPANS BOTH ROWS so .tmd-contact's margin-top: auto has the full height to
+         push against. */
+      .tmd-idmain{ grid-row: 1 / span 2; }
+      /* THE SUB-NAV BAR RUNS THE FULL PAGE WIDTH: it bleeds a --rail either side and takes the same
+         --rail back as padding, so the tabs stay on the content line. The gap steps 32 -> 16 so the
+         seven tabs fit one row. */
+      .tmd-tabs{ margin-inline: calc(-1 * var(--rail)); padding-inline: var(--rail);
+        gap: var(--space-4); }
+      /* Licenses and Blogs are panels at this width, so the rail empties and the script's is-norail
+         fires. */
+      .tmd-cols.is-norail .tmd-main{ max-width: none; }
+      /* THE ICONS MOVE UNDER THE HEADSHOT: row 2 of the first column, placed explicitly (the row
+         matters as much as the column). */
+      /* align-items CENTER, so the icon row is centered on the 170px portrait column
+         rather than flush to its left edge. */
+      .tmd-idside{ grid-column: 1; grid-row: 2; align-items: center; padding-top: 0; }
+      /* THE OFFICE ADDRESS COMES OUT OF THE BAND, visually only (.sr-only treatment inlined): it
+         stays in the accessibility tree and in the markup for the CMS. */
+      .tmd-addr{ position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0;
+        overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap;
+        border: 0; }
+    }
+    @media (max-width: 767px){
+      /* THE BAND KEEPS A 24px INSET on all four sides at this width, and the column gap is 24, so
+         the copy clears the picture by more than the picture is inset. */
+      .tmd-id{ grid-template-columns: 120px minmax(0,1fr); gap: var(--space-5);
+        padding: var(--space-5); }
+      .tmd-portrait{ width: 120px; }
+      /* THE ICON ROW GOES FLUSH LEFT: the column is 120px, narrower than the icon row, so centering
+         would hang the icons past the picture on both sides and outside the page's rail. */
+      .tmd-idside{ align-items: flex-start; }
+      /* THE STRIP IS A GRID, not wrapped flex: four columns make the 4 + 3 break deliberate and
+         line the rows up. 1fr columns span the bar; justify-self keeps each button shrunk to its
+         label so the underline hugs the word. */
+      /* Row gap 4px, column gap 16px: each tab already carries 8px of padding under its label. */
+      .tmd-tabs{ display: grid; grid-template-columns: repeat(4, 1fr);
+        gap: var(--space-1) var(--space-4); }
+      /* CENTERED IN THE CELL, not flush to its left edge. */
+      /* CENTERED IN THE CELL, underline close to the word: with the bar's border gone the padding
+         under the label is just a gap, so it drops to 8px; margin-bottom: -1px existed to overlap
+         that border. */
+      /* ONE LINE LENGTH FOR EVERY TAB, painted as a BACKGROUND BAR (2px gradient, no-repeat,
+         centered, fixed width), not a border or ::after (a ::after does not re-render when
+         aria-selected flips). 64.3px is the fixed line length. */
+      /* THE CRUMB'S padding-top uses the same expression and token as the sub-nav bar, so the two
+         cannot disagree. */
+      .tmd-crumb{ padding-top: calc(var(--md-tab-h-peak) + 8px); }
+      .tmd-tabs{ --tmd-tab-line: 64.3px; }
+      .tmd-tab{ justify-self: center; margin-bottom: 0;
+        border-bottom: 0; padding-bottom: 8px;
+        background-image: linear-gradient(var(--pc-blue), var(--pc-blue));
+        background-repeat: no-repeat; background-position: 50% 100%;
+        background-size: 0 2px;
+        transition: color .18s ease, background-size .18s ease; }
+      .tmd-tab[aria-selected="true"]{ background-size: var(--tmd-tab-line) 2px; }
+      /* NO RULE UNDER THE STRIP: once the bar bleeds to both page edges its 2px border becomes a
+         full-width line. The selected tab keeps its own underline as the indicator. */
+      .tmd-tabs{ border-bottom: 0; }
+      /* TESTIMONIALS STACK: the attribution column is a fixed 244px, which leaves the quote too
+         narrow here, so a single track puts the attribution above the quote and the type steps 21
+         -> 17px (62ch on 528px). */
+      .tmd-quote{ grid-template-columns: minmax(0,1fr); gap: var(--space-4);
+        padding: var(--space-5); }
+      /* max-width in ch, because the cap is a READING measure, not a pixel one - it holds at 45-75
+         whatever the type does. */
+      .tmd-quote blockquote{ grid-column: 1; font-size: 17px; max-width: 70ch; }
+      .tmd-quote figcaption{ grid-column: 1; font-size: 13px; }
+      .tmd-quote figcaption strong{ font-size: 14px; }
+      .tmd-name{ font-size: 27px; }
+      .tmd-desig{ font-size: 15px; }
+      .tmd-meta{ gap: 6px; }
+      .tmd-tcar{ grid-auto-columns: minmax(0, 88%); }
+      /* TWO IMAGES ACROSS, 640-767. Explicit columns rather than grid-auto-columns: this
+         grid is not a carousel and has no implicit columns to size. */
+      .tmd-gal{ grid-template-columns: repeat(2, minmax(0,1fr)); }
+      .tmd-main .lc-grid{ grid-template-columns: minmax(0,1fr); }
+      .tmd-h2{ font-size: 23px; }
+      /* The longest award name runs 71 characters; beside a years column it wraps to four
+         lines here, so the row goes back to name over years. */
+      .tmd-awards-wide li{ display: block; }
+      /* The desktop rule holds the years on one line beside the name. */
+      .tmd-awards-wide .tmd-awyrs{ margin-top: 2px; white-space: normal; }
+    }
+    /* 639 AND DOWN: one image across. */
+    @media (max-width: 639px){
+      .tmd-gal{ grid-template-columns: minmax(0,1fr); }
+    }
+
+    @media (max-width: 519px){
+      /* THE BAND IS A TRUE STACK: the explicit placements above (copy on rows 1-2, icons on row 2)
+         are handed back to auto so source order does the stacking; left in place, the browser
+         invents a second column the picture overflows. */
+      /* Two tracks: the second is `auto` and exists only to hold the icon rail in the top right
+         corner. */
+      .tmd-id{ grid-template-columns: minmax(0,1fr) auto; row-gap: var(--space-4); }
+      /* The copy spans BOTH tracks on row 2, so it keeps the band's full width - the icon rail is
+         above it, not beside it, and cannot narrow it. */
+      .tmd-idmain{ grid-row: 2; grid-column: 1 / -1; }
+      /* THE ICONS STACK VERTICALLY IN THE TOP RIGHT CORNER: align-items: flex-end puts the rail on
+         the band's right inset and align-self: start keeps it at the top of row 1. */
+      .tmd-idside{ grid-column: 2; grid-row: 1; align-items: flex-end;
+        align-self: start; padding-top: 0; }
+      /* .tmd-social is a flex ROW everywhere else - three 38px buttons side by side. One
+         declaration turns it into the column. */
+      .tmd-social{ flex-direction: column; }
+      /* PDF ABOVE LINKEDIN in the vertical rail, so the stack reads email, bio PDF, LinkedIn. */
+      .tmd-social .tmd-pdf{ order: 1; }
+      .tmd-social .tmd-li{ order: 2; }
+      /* .tmd-contact bottom-aligns to the picture with margin-top: auto, which needs FREE SPACE in
+         the column to do anything. */
+      .tmd-contact{ margin-top: var(--space-4); }
+      /* NO GAP OVERRIDE HERE: the strip's one gap declaration (4px rows, 16px columns) is in the
+         767 rung and every width below inherits it; 24px columns would push the three columns past
+         the strip's end at 320. */
+    }
+
+    /* THE BOTTOM RUNGS: 479 the contact labels go; 429 three rows of tabs; 349 the tab type steps
+       down. */
+    @media (max-width: 479px){
+      /* THE OFFICE / MOBILE / EMAIL WORDS COME OFF visually (.sr-only inlined): the icon is the
+         label, and an email address is one unbreakable token that overflows the column otherwise. */
+      .tmd-meta .tmd-tag{ position: absolute; width: 1px; height: 1px; margin: -1px;
+        padding: 0; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%);
+        white-space: nowrap; border: 0; }
+    }
+
+    /* 429 AND DOWN: THREE ROWS OF TABS, 3 - 3 - 1 (Biography Real Estate Topics / Videos Contact
+       Licenses / Research). The 4 + 3 grid needs 384px of strip, which fits from 424; the rung sits
+       at 429 for margin. */
+    @media (max-width: 429px){
+      .tmd-tabs{ grid-template-columns: repeat(3, 1fr); }
+    }
+
+    /* 349 AND DOWN: only the TYPE steps down, 14px -> 12px. Three columns at 14px need 302px of
+       strip, so 14px holds to 342. The tab line scales with it: 64.3 -> 55.1px. */
+    @media (max-width: 349px){
+      .tmd-tabs{ --tmd-tab-line: 55.1px; }
+      .tmd-tab{ font-size: 12px; }
+    }
+
+    /* PREMIUM / SPEAKER LAYER (tms-): the speaker pieces added to the team-member template. */
+
+    /* Keynote Speaker pill, linking the speaker fact sheet PDF: pinned to the band's lower right,
+       in the side column under the social marks. */
+    .tmd-idside{ align-self: stretch; }
+    .tms-badge{ margin-top: auto; display: inline-block;
+      padding: 4px 10px; border-radius: var(--radius-pill); text-align: center;
+      border: 1px solid rgba(0,174,239,.55); background: rgba(0,174,239,.12);
+      font-size: 11.5px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase;
+      color: var(--pc-white); text-decoration: none;
+      transition: background .18s ease, color .18s ease, border-color .18s ease; }
+    .tms-badge:hover{ background: var(--pc-blue); border-color: var(--pc-blue); color: var(--pc-black); }
+    .tms-badge:focus-visible{ outline: 2px solid var(--pc-light-blue); outline-offset: 2px; }
+
+    /* ---- shared bits ---- */
+    /* Overview: a plain dotted list in three columns of 3 / 2 / 2, the odd item at the foot of
+       column one. */
+    .tms-speaklist{ list-style: none; margin: 0; padding: 0;
+      display: grid; grid-template-columns: repeat(3, max-content); justify-content: space-between;
+      grid-auto-flow: row dense;
+      column-gap: var(--space-7); }
+    .tms-speaklist li:nth-child(-n+3){ grid-column: 1; }
+    .tms-speaklist li:nth-child(4), .tms-speaklist li:nth-child(5){ grid-column: 2; }
+    .tms-speaklist li:nth-child(n+6){ grid-column: 3; }
+    .tms-speaklist li{ position: relative; padding: 0 0 8px 18px;
+      font-family: var(--font-sans); font-size: 15px; line-height: 1.5; color: var(--pc-black); }
+    .tms-speaklist li::before{ content: ""; position: absolute; left: 0; top: 9px;
+      width: 6px; height: 6px; border-radius: 50%; background: var(--pc-blue); }
+    .tms-label{ font-family: var(--font-sans); font-size: 12px; font-weight: 700;
+      letter-spacing: .1em; text-transform: uppercase; color: var(--pc-navy); margin: 0 0 10px; }
+    .tms-sec + .tms-sec{ margin-top: var(--space-7); }
+
+    /* ---- speaker profile ---- */
+    .tms-speaks{ margin: 0; }
+
+    /* ---- signature topics: one expandable card per talk ---- */
+    .tms-topics{ display: flex; flex-direction: column; gap: var(--space-4); }
+    .tms-topic{ background: var(--pc-white); border: 1px solid var(--pc-light-blue);
+      border-radius: var(--radius-md); transition: border-color .18s ease, background .18s ease; }
+    .tms-topic[open]{ background: var(--pc-soft-white); border-color: rgba(49,111,150,.45); }
+    .tms-topic summary{ list-style: none; cursor: pointer; display: grid;
+      grid-template-columns: minmax(0,1fr) 24px; gap: var(--space-4); align-items: start;
+      padding: var(--space-5) var(--space-6); }
+    .tms-topic summary::-webkit-details-marker{ display: none; }
+    .tms-topic summary:focus-visible{ outline: 2px solid var(--pc-navy); outline-offset: -2px;
+      border-radius: var(--radius-md); }
+    .tms-ttl{ font-family: var(--font-serif); font-weight: 500; font-size: 23px; line-height: 1.25;
+      color: var(--pc-black); margin: 0; }
+    .tms-tag{ font-family: var(--font-serif); font-style: italic; font-size: 17px; line-height: 1.5;
+      color: rgba(7,22,44,.70); margin: 8px 0 0; }
+    .tms-chev{ width: 24px; height: 24px; margin-top: 4px; fill: none; stroke: var(--pc-navy);
+      stroke-width: 2; transition: transform .2s ease; }
+    .tms-topic[open] .tms-chev{ transform: rotate(180deg); }
+    .tms-topicbody{ padding: 0 var(--space-6) var(--space-6); }
+    .tms-topicbody > p{ font-family: var(--font-sans); font-size: 16px; line-height: 1.7;
+      color: rgba(7,22,44,.86); margin: 0 0 var(--space-5); }
+    .tms-topicgrid{ display: grid; grid-template-columns: minmax(0,1.35fr) minmax(0,1fr);
+      gap: var(--space-6); padding-top: var(--space-5); border-top: 1px solid var(--pc-light-blue); }
+    .tms-takes{ list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+    .tms-takes li{ position: relative; padding-left: 26px; font-family: var(--font-sans);
+      font-size: 15px; line-height: 1.55; color: rgba(7,22,44,.86); }
+    .tms-takes svg{ position: absolute; left: 0; top: 3px; width: 16px; height: 16px;
+      fill: none; stroke: var(--pc-medium-blue); stroke-width: 2.4; }
+    .tms-best p{ font-family: var(--font-sans); font-size: 15px; line-height: 1.55;
+      color: rgba(7,22,44,.86); margin: 0 0 var(--space-5); }
+
+    /* ---- videos ---- */
+    .tms-reel{ display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: var(--space-6) var(--space-5); }
+    .tms-vid{ display: block; text-decoration: none; color: inherit; }
+    .tms-media{ position: relative; display: block; aspect-ratio: 16 / 9; overflow: hidden;
+      border-radius: var(--radius-md); background: var(--pc-navy); }
+    .tms-media img{ width: 100%; height: 100%; object-fit: cover; display: block;
+      transition: transform .35s ease; }
+    /* A navy wash so the white play button reads on any photograph. */
+    .tms-media::after{ content: ""; position: absolute; inset: 0;
+      background: linear-gradient(180deg, rgba(7,22,44,.05) 40%, rgba(7,22,44,.55) 100%); }
+    .tms-play{ position: absolute; z-index: 1; left: 50%; top: 50%; width: 56px; height: 56px;
+      margin: -28px 0 0 -28px; border-radius: 50%; background: rgba(255,255,255,.94);
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 4px 18px rgba(7,22,44,.35); transition: transform .2s ease, background .2s ease; }
+    .tms-play svg{ width: 20px; height: 20px; fill: var(--pc-navy); margin-left: 3px; }
+    .tms-dur{ position: absolute; z-index: 1; right: 10px; bottom: 10px;
+      font-family: var(--font-sans); font-size: 12.5px; font-weight: 600; color: var(--pc-white);
+      background: rgba(7,22,44,.82); padding: 3px 8px; border-radius: var(--radius-sm);
+      font-variant-numeric: tabular-nums; }
+    .tms-vid:hover .tms-media img{ transform: scale(1.04); }
+    .tms-vid:hover .tms-play{ background: var(--pc-blue); }
+    .tms-vid:focus-visible{ outline: 2px solid var(--pc-navy); outline-offset: 4px; border-radius: var(--radius-md); }
+    .tms-vidtype{ display: block; margin: var(--space-3) 0 4px; font-family: var(--font-sans);
+      font-size: 12px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase;
+      color: var(--pc-medium-blue); }
+    .tms-reel .tms-vidtitle{ display: block; font-family: var(--font-sans); font-size: 15.5px;
+      font-weight: 600; line-height: 1.4; color: var(--pc-black); }
+    .tms-vid:hover .tms-vidtitle{ color: var(--pc-navy); text-decoration: underline; }
+
+    /* ---- booking form: the contact form's shell, with selects and a two-up row ---- */
+    .tmd-form select{ font-family: var(--font-sans); font-size: 14.5px; color: var(--pc-black);
+      background: var(--pc-white); border: 1px solid rgba(18,64,106,.30);
+      border-radius: var(--radius-sm); padding: 10px 12px; width: 100%; }
+    .tmd-form select:focus{ outline: 2px solid var(--pc-blue); outline-offset: 1px; border-color: var(--pc-navy); }
+    .tmd-form input[type="date"]{ min-height: 43px; }
+    .tms-frow2{ display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: var(--space-4); }
+    .tms-fgroup{ margin: var(--space-2) 0 0; padding-top: var(--space-4);
+      border-top: 1px solid var(--pc-light-blue); }
+
+
+    /* ---- rail: white paper bylines ---- */
+    .tmd-posts .tms-by{ display: block; font-family: var(--font-sans); font-size: 12.5px;
+      color: rgba(7,22,44,.55); margin-top: 3px; }
+
+    /* ---- premium layer: responsive ---- */
+    @media (max-width: 767px){
+      .tms-topicgrid, .tms-frow2{ grid-template-columns: minmax(0,1fr); }
+      .tmd-frow{ grid-template-columns: minmax(0,1fr); }
+      .tms-topic summary{ grid-template-columns: minmax(0,1fr) 20px; padding: var(--space-4); gap: var(--space-3); }
+      .tms-topicbody{ padding: 0 var(--space-4) var(--space-4); }
+      .tms-ttl{ font-size: 20px; }
+      .tms-tag{ font-size: 15.5px; }
+    }
+    @media (max-width: 639px){
+      .tms-reel{ grid-template-columns: minmax(0,1fr); }
+    }
+    /* THE OVERVIEW LIST IS TWO COLUMNS WHEREVER THE PANEL IS UNDER 678px. */
+    @media (max-width: 767px), (min-width: 1024px) and (max-width: 1279px){
+      .tms-speaklist{ grid-template-columns: repeat(2, minmax(0,1fr)); grid-template-rows: repeat(4, auto);
+        grid-auto-flow: column; justify-content: normal; column-gap: var(--space-5); }
+      .tms-speaklist li:nth-child(n){ grid-column: auto; }
+    }
+    /* 768-1023: five icons are 222px under a 170px portrait, so they overhang 26px each side; the
+       gap to the copy goes 32 -> 58 so the last icon clears the phone list. */
+    @media (min-width: 768px) and (max-width: 1023px){
+      .tmd-id{ column-gap: 58px; }
+    }
+    /* 768-1023: THE KEYNOTE SPEAKER PILL GOES TO A BAND CORNER (display: contents hands it and the
+       icon row to the band's grid). 900-1023 lower right, level with the email line; 768-899 under
+       the title, where the email would meet a lower-right pill. */
+    @media (min-width: 768px) and (max-width: 1023px){
+      .tmd-idside{ display: contents; }
+      .tmd-idmain{ grid-column: 2; }
+      .tmd-social{ grid-column: 1; grid-row: 2; justify-self: center; }
+      .tms-badge{ grid-column: 2; grid-row: 2; margin-top: 0; justify-self: end; align-self: end; }
+    }
+    @media (min-width: 768px) and (max-width: 899px){
+      /* UNDER THE TITLE: the name and role block is 42-127px down the band at every width here, so
+         a 96px offset sits the pill 9px under the role. Assumes a one-line name. */
+      .tms-badge{ grid-row: 1; align-self: start; justify-self: start; margin-top: 96px; }
+    }
+    /* THE KEYNOTE SPEAKER PILL MOVES UP, 1024-1279: the address reaches into the icons' column
+       below 1280, so the pill sits under the icon row. */
+    @media (min-width: 1024px) and (max-width: 1279px){
+      .tms-badge{ margin-top: 0; }
+    }
+    /* ONE COLUMN BELOW 480: two tracks leave a 112px text measure at 320, which breaks
+       "Interest Rates & Cap Rates" onto three lines. */
+    @media (max-width: 479px){
+      .tms-speaklist{ grid-template-columns: minmax(0,1fr); grid-template-rows: none; grid-auto-flow: row; }
+    }
+    /* 520-767: THE ICONS WRAP, 3 + 2: five in one row are 222px under a 120px portrait; 130px holds
+       three. */
+    @media (min-width: 520px) and (max-width: 767px){
+      .tmd-social{ flex-wrap: wrap; width: 130px; }
+      .tmd-social:has(> :nth-child(4):last-child){ width: 84px; }
+      .tmd-social:not(:has(> :nth-child(4))){ width: auto; }
+      /* THE PILL GOES UNDER THE TITLE, as at 768-899: display: contents hands it to the band's
+         grid, where it takes the copy column's first row. */
+      .tmd-idside{ display: contents; }
+      .tmd-idmain{ grid-column: 2; }
+      .tmd-social{ grid-column: 1; grid-row: 2; }
+      /* 73px from the row top = 9px under the role line, which is at the same place from 520
+         to 767 (the name is 27px here). Assumes a one-line name. */
+      .tms-badge{ grid-column: 2; grid-row: 1; justify-self: start; align-self: start; margin-top: 73px; }
+    }
+    /* 640-767: THE ICONS STACK DOWN THE BAND'S RIGHT EDGE in a third, auto-width track, and the
+       pill sits under the headshot. Below 640 the copy would meet the icons. */
+    @media (min-width: 640px) and (max-width: 767px){
+      /* rows: auto 1fr, so the icon column's extra height lands under the pill, not between it and
+         the headshot. */
+      .tmd-id{ grid-template-columns: 120px minmax(0,1fr) auto; grid-template-rows: auto 1fr; }
+      .tmd-social{ flex-direction: column; flex-wrap: nowrap; width: auto;
+        grid-column: 3; grid-row: 1 / span 2; align-self: start; }
+      .tmd-social a{ order: 3; }
+      .tmd-social a[href^="mailto:"]{ order: 0; }
+      .tmd-social .tmd-pdf{ order: 1; }
+      .tmd-social .tmd-li{ order: 2; }
+      .tmd-idmain{ grid-row: 1 / span 2; }
+      .tms-badge{ grid-column: 1; grid-row: 2; margin-top: 0; }
+    }
+    /* 519 AND DOWN HOLDS THE TEMPLATE'S HEIGHT (355.3px): its three icons are a 130px rail, so the
+       five are laid out 3 + 2 (130 x 84) with the pill beneath (84 + 18 + 28 = 130). Needs 274px of
+       band, so 380 and up. Order: email, bio PDF, LinkedIn, X, Instagram. */
+    @media (min-width: 380px) and (max-width: 519px){
+      .tmd-idside{ gap: 18px; min-height: 130px; }
+      .tmd-social{ flex-direction: row; flex-wrap: wrap; width: 130px; }
+      .tmd-social a{ order: 3; }
+      .tmd-social a[href^="mailto:"]{ order: 0; }
+      .tmd-social .tmd-pdf{ order: 1; }
+      .tmd-social .tmd-li{ order: 2; }
+      /* FOUR LINKS ARE TWO ROWS OF TWO, right-aligned: the block narrows to two icons wide, so it
+         is not 3 + 1. Three or fewer are one row shrunk to fit; five or six are 3 wide. */
+      .tmd-social:has(> :nth-child(4):last-child){ width: 84px; }
+      .tmd-social:not(:has(> :nth-child(4))){ width: auto; }
+      .tms-badge{ width: 130px; box-sizing: border-box; margin-top: 0; padding: 4px 6px;
+        font-size: 10.5px; letter-spacing: .06em; white-space: nowrap; }
+    }
+    /* BELOW 380 the 130px rail no longer fits beside the portrait: the icons go to two columns (84
+       x 130) down the right edge and the pill goes under the headshot, one line, 120px wide. The
+       band is ~32px taller than the template here. */
+    @media (max-width: 379px){
+      .tmd-idside{ display: contents; }
+      .tmd-social{ display: grid; grid-template-columns: repeat(2, 38px); gap: 8px;
+        grid-column: 2; grid-row: 1 / span 2; align-self: start; justify-self: end; }
+      .tmd-social:not(:has(> :nth-child(4))){ display: flex; }
+      .tmd-social a{ order: 3; }
+      .tmd-social a[href^="mailto:"]{ order: 0; }
+      .tmd-social .tmd-pdf{ order: 1; }
+      .tmd-social .tmd-li{ order: 2; }
+      .tms-badge{ grid-column: 1; grid-row: 2; margin-top: 0; justify-self: start; align-self: start;
+        width: 120px; box-sizing: border-box; padding: 4px 4px; white-space: nowrap;
+        font-size: 10px; letter-spacing: .04em; }
+      .tmd-idmain{ grid-row: 3; }
+    }
+  </style>
+</head>
+
+
+<body>
+  <!-- ================= HEADER ================= -->
+  <header class="pcf">
+    <div class="pcf-inner">
+      <div class="pcf-brandrow">
+        <!-- Hamburger: left edge, shown only <=899 where the inline menus don't fit.
+             Opens #navDrawer, which is built from the same NAV array as the mega panels. -->
+        <button class="pcf-burger" id="navBurger" type="button"
+                aria-label="Menu" aria-expanded="false" aria-controls="navDrawer">
+          <span></span><span></span><span></span>
+        </button>
+        <div class="pcf-brandcell">
+          <a href="./index.html" aria-label="Peoples Company home">
+            <img class="pcf-logo" src="../shared/logos/pc_logo_07162c.png" alt="Peoples Company: Integrated Land Solutions" />
+          </a>
+        </div>
+        <div class="pcf-stack">
+          <div class="pcf-util">
+            <span class="sp"></span>
+            <a href="./internal.html">Create An Account</a>
+            <span class="sep">|</span>
+            <a href="./internal.html">Login</a>
+          </div>
+          <nav class="pcf-row" aria-label="Primary">
+            <ul class="pcf-menus" id="pcfMenus"></ul>
+            <div class="pcf-searchwrap">
+              <button class="pcf-search" id="searchToggle" aria-label="Search" aria-expanded="false" aria-controls="searchPanel">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><line x1="16.5" y1="16.5" x2="21" y2="21"/></svg>
+              </button>
+              <div class="pcf-searchpanel" id="searchPanel">
+                <form class="pcf-searchform" role="search" action="#" onsubmit="return false;">
+                  <input type="search" id="searchInput" placeholder="Search Peoples Company…" aria-label="Search the site" />
+                  <button type="submit" class="pcf-searchgo" aria-label="Submit search">
+                    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="12" x2="19" y2="12"/><polyline points="13 6 19 12 13 18"/></svg>
+                  </button>
+                </form>
+              </div>
+            </div>
+          </nav>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hamburger drawer (<=899). Sits under the sticky header; content injected from NAV. -->
+  <div class="pcf-drawer-backdrop" hidden></div>
+  <div class="pcf-drawer" id="navDrawer" role="region" aria-label="Menu" hidden>
+    <div class="pcf-drawer-in"></div>
+  </div>
+
+
+  <!-- ================= PAGE CONTENT — team member ================= -->
+  <main class="tmd" aria-label="Page content">
+
+
+    <div class="tmd-wrap">
+      <nav class="tmd-crumb" aria-label="Breadcrumb">
+        <a href="./index.html">Home</a><span aria-hidden="true">/</span><a href="./team.html">Our Team</a><span aria-hidden="true">/</span>Dave Muth
+      </nav>
+
+      <!-- ---- identity band ---- -->
+      <header class="tmd-id">
+        <div class="tmd-portrait">
+          <img src="https://peoples-listings.nyc3.digitaloceanspaces.com/contacts/wajFSOeIL8vr5ZCaRIedezTI6wJ2XTQofdDeB8fQ.jpg"
+               alt="Dave Muth, PhD" width="336" height="420" />
+        </div>
+
+        <div class="tmd-idmain">
+          <h1 class="tmd-name">Dave Muth<span class="tmd-desig">, PhD</span></h1>
+          <p class="tmd-role">Vice President</p>
+
+          <div class="tmd-contact">
+            <ul class="tmd-meta">
+              <li>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1 11.4 11.4 0 0 0 .57 3.6 1 1 0 0 1-.25 1z"/></svg>
+                <span class="tmd-tag">Office</span> <a href="tel:5154788050">515.478.8050</a>
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zm9 7.2L4.4 7H19.6L12 12.2zM4 8.5V17h16V8.5l-8 5.5-8-5.5z"/></svg>
+                <span class="tmd-tag">Email</span> <a href="mailto:Dave.Muth@PeoplesCompany.com">Dave.Muth@PeoplesCompany.com</a>
+              </li>
+            </ul>
+
+            <address class="tmd-addr">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>
+              <span class="tmd-addrlines">
+                <span><span class="tmd-tag">Cumming Office</span></span>
+                <span>1108 S. 44th Street, Suite 102</span>
+                <span>Cumming, IA 50061</span>
+              </span>
+            </address>
+          </div>
+        </div>
+
+        <div class="tmd-idside">
+          <div class="tmd-social">
+            <a href="mailto:Dave.Muth@PeoplesCompany.com" target="_blank" rel="noopener noreferrer" aria-label="Email Dave Muth (opens in a new tab)">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zm9 7.2L4.4 7H19.6L12 12.2zM4 8.5V17h16V8.5l-8 5.5-8-5.5z"/></svg>
+            </a>
+            <a class="tmd-li" href="https://www.linkedin.com/in/dave-muth-341ab87/" target="_blank" rel="noopener noreferrer" aria-label="Dave Muth on LinkedIn (opens in a new tab)">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.94 8.5a1.72 1.72 0 1 1 0-3.44 1.72 1.72 0 0 1 0 3.44zM5.4 9.9h3.08V19H5.4V9.9zm5.02 0h2.95v1.24h.04c.41-.78 1.42-1.6 2.92-1.6 3.12 0 3.7 2.05 3.7 4.72V19h-3.08v-4.2c0-1-.02-2.29-1.4-2.29-1.4 0-1.62 1.09-1.62 2.22V19h-3.51V9.9z"/></svg>
+            </a>
+            <a class="tmd-pdf" href="https://peoplescompany.com/team/dave-muth/download" target="_blank" rel="noopener" aria-label="Download Dave Muth's bio (PDF)">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12l-1.41-1.41L13 16.17V4h-2v12.17l-5.58-5.59L4 12l8 8 8-8z"/></svg>
+            </a>
+          </div>
+          <a class="tms-badge" href="#" target="_blank" rel="noopener noreferrer">Keynote Speaker<span class="sr-only"> fact sheet (PDF, opens in a new tab)</span></a>
+        </div>
+      </header>
+
+
+      <!-- ---- two columns: tab panels left, rail right ---- -->
+      <div class="tmd-cols">
+
+        <div class="tmd-main">
+          <div class="tmd-tabs" role="tablist" aria-label="Dave Muth profile sections" id="tmdTabs"></div>
+
+          <!-- ===== 1. BIO ===== -->
+          <section class="tmd-panel tmd-bio" data-label="Biography" id="tmdPanel-bio" role="tabpanel" tabindex="-1">
+            <h2 class="tmd-h2">Biography</h2>
+            <p>Dave Muth leads the Peoples Company team as Vice President by overseeing asset
+              management strategy and execution, integrating technology into workflow processes,
+              and publicly representing the company through industry presentations. He utilizes
+              his extensive experience with farmland investing and operations across the United
+              States to acquire and manage investment grade assets on behalf of clients and
+              capital partners. Dave is responsible for ensuring assets are managed according to
+              investment structures as well as optimizing farm revenue potential and mitigating
+              risks when possible.</p>
+            <p>Dave is trained as a mechanical engineer, earning his PhD from Iowa State
+              University. He spent the first several years of his career building technologies in
+              advanced biofuels in partnership with the US Department of Energy. In 2013, he
+              co-founded AgSolver, Inc. in Ames, IA, an agricultural data service start-up. Dave
+              created and deployed a precision agriculture concept called Precision Business
+              Planning that integrated vast data resources to deliver economically focused
+              management strategies at the sub acre scale. Precision Business Planning strategies
+              create a platform for simultaneously improving operating income, investor returns,
+              and environmental performance outcomes.</p>
+            <p>Dave led the acquisition of AgSolver, Inc. in 2017 by EFC Systems, Inc., an ag
+              retail focused software and technology company. He continues to support the
+              integration of AgSolver technology into EFC as the VP of Agronomic Planning and
+              Sustainability. Dave maintains a daily presence in production agriculture through
+              his farming operation that works with his family farming business where he grew up
+              in North Central Iowa. His experience as an entrepreneur in agriculture technology
+              data services, coupled with his active management of the Muth family farm
+              operation, enables him to provide unique perspectives that deliver investment
+              arbitrage opportunities.</p>
+
+            <div class="tmd-facts">
+              <div class="tmd-fact">
+                <h3>Education</h3>
+                <p>Iowa State University, PhD</p>
+              </div>
+            </div>
+          </section>
+
+          <!-- ===== 3. SPEAKING: speaker profile + signature topics ===== -->
+          <section class="tmd-panel" data-label="Topics" id="tmdPanel-speaking" role="tabpanel" tabindex="-1" hidden>
+            <div class="tms-sec">
+              <div class="tms-speaks">
+                <h2 class="tmd-h2">Overview</h2>
+                <ul class="tms-speaklist">
+                  <li>Farmland Investment</li>
+                  <li>Land Values</li>
+                  <li>Interest Rates &amp; Cap Rates</li>
+                  <li>Farm Economy History</li>
+                  <li>Ag Technology &amp; AI</li>
+                  <li>Consumer &amp; Food Trends</li>
+                  <li>Land &amp; Energy</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="tms-sec">
+              <h2 class="tmd-h2">Signature Speaking Topics</h2>
+              <div class="tms-topics">
+              <details class="tms-topic">
+                <summary>
+                  <span>
+                    <h3 class="tms-ttl">Farmland: The $4 Trillion Asset Class Wall Street Still Doesn&rsquo;t Understand</h3>
+                    <p class="tms-tag">Farmland isn&rsquo;t just for farming; it&rsquo;s one of the largest, least-understood investment categories in the country.</p>
+                  </span>
+                  <svg class="tms-chev" viewBox="0 0 24 24" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+                </summary>
+                <div class="tms-topicbody">
+                  <p>Dave breaks down why farmland behaves differently than stocks, bonds, or commercial real estate, walking audiences through the two engines of farmland return (annual income vs. long-term appreciation), why institutional capital is moving into the space, and what that means for individual investors, advisors, and lenders trying to get ahead of the trend. As a PhD engineer who built his own farm-data company, Dave brings a rare, numbers-first rigor most speakers on this topic don&rsquo;t have.</p>
+                  <div class="tms-topicgrid">
+                    <div>
+                      <p class="tms-label">Key Takeaways</p>
+                      <ul class="tms-takes">
+                      <li><svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="5 12 10 17 19 7"/></svg>Why farmland has quietly outperformed as an asset class for decades</li>
+                      <li><svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="5 12 10 17 19 7"/></svg>The 1/3&ndash;2/3 breakdown of farmland returns (income vs. appreciation) and why it matters</li>
+                      <li><svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="5 12 10 17 19 7"/></svg>Where institutional and family-office capital is moving next, and why</li>
+                      </ul>
+                    </div>
+                    <div class="tms-best">
+                      <p class="tms-label">Best For</p>
+                      <p>Investment &amp; wealth management conferences, family office forums, RIA/advisor events</p>
+                      <a class="btn btn-ghost" href="#tmdPanel-contact" data-goto="Contact" data-topic="1">Request This Topic</a>
+                    </div>
+                  </div>
+                </div>
+              </details>
+              <details class="tms-topic">
+                <summary>
+                  <span>
+                    <h3 class="tms-ttl">From Crisis to Comeback: What the 1980s Farm Crisis Teaches Us About Where Land Values Are Headed</h3>
+                    <p class="tms-tag">History doesn&rsquo;t repeat, but in farmland, it rhymes, and the pattern is worth knowing before the next cycle turns.</p>
+                  </span>
+                  <svg class="tms-chev" viewBox="0 0 24 24" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+                </summary>
+                <div class="tms-topicbody">
+                  <p>Using the 1980s farm crisis as a case study, Dave connects historical land-value collapses and recoveries to today&rsquo;s interest-rate environment, showing lenders, landowners, and investors how to read the current cycle instead of being surprised by it. The talk bridges hard history with modern precision-ag and land-tech trends to show how far, and how fast, the industry has evolved.</p>
+                  <div class="tms-topicgrid">
+                    <div>
+                      <p class="tms-label">Key Takeaways</p>
+                      <ul class="tms-takes">
+                      <li><svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="5 12 10 17 19 7"/></svg>What actually caused the 1980s farm crisis, and why it&rsquo;s widely misread today</li>
+                      <li><svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="5 12 10 17 19 7"/></svg>How interest rates and land values have historically moved together</li>
+                      <li><svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="5 12 10 17 19 7"/></svg>What&rsquo;s structurally different about today&rsquo;s farmland market vs. the 1980s</li>
+                      </ul>
+                    </div>
+                    <div class="tms-best">
+                      <p class="tms-label">Best For</p>
+                      <p>Ag economy outlooks, banking &amp; ag-lending conferences, commodity and cooperative events</p>
+                      <a class="btn btn-ghost" href="#tmdPanel-contact" data-goto="Contact" data-topic="2">Request This Topic</a>
+                    </div>
+                  </div>
+                </div>
+              </details>
+              <details class="tms-topic">
+                <summary>
+                  <span>
+                    <h3 class="tms-ttl">Cap Rates, Interest Rates, and the Future of Farmland Returns</h3>
+                    <p class="tms-tag">The macro forces moving every other asset class are moving farmland too; most investors just aren&rsquo;t watching for it yet.</p>
+                  </span>
+                  <svg class="tms-chev" viewBox="0 0 24 24" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+                </summary>
+                <div class="tms-topicbody">
+                  <p>A data-driven session on how rising and falling interest rates flow through to farmland cap rates and valuations. Originally delivered as a main-stage session at the Land Investment Expo, this talk gives investors and advisors a framework for evaluating farmland deals in the current rate environment, rather than relying on outdated assumptions.</p>
+                  <div class="tms-topicgrid">
+                    <div>
+                      <p class="tms-label">Key Takeaways</p>
+                      <ul class="tms-takes">
+                      <li><svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="5 12 10 17 19 7"/></svg>How cap rate compression/expansion has actually played out in farmland vs. other real estate</li>
+                      <li><svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="5 12 10 17 19 7"/></svg>A simple framework for stress-testing a farmland deal against rate moves</li>
+                      <li><svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="5 12 10 17 19 7"/></svg>What to watch for over the next 12&ndash;24 months</li>
+                      </ul>
+                    </div>
+                    <div class="tms-best">
+                      <p class="tms-label">Best For</p>
+                      <p>Real estate investment conferences, institutional/REIT audiences, land investor summits</p>
+                      <a class="btn btn-ghost" href="#tmdPanel-contact" data-goto="Contact" data-topic="3">Request This Topic</a>
+                    </div>
+                  </div>
+                </div>
+              </details>
+              <details class="tms-topic">
+                <summary>
+                  <span>
+                    <h3 class="tms-ttl">State of the Farmland Market: Annual Outlook</h3>
+                    <p class="tms-tag">A fresh, data-backed read on farmland values, refreshed every year for the room it&rsquo;s delivered to.</p>
+                  </span>
+                  <svg class="tms-chev" viewBox="0 0 24 24" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+                </summary>
+                <div class="tms-topicbody">
+                  <p>A customizable keynote built fresh for each event, pulling the latest land-value data, regional trends, and macro forces into a forward-looking outlook. Ideal for event organizers who want an authoritative, current-year read on the farmland market rather than a static, recycled talk.</p>
+                  <div class="tms-topicgrid">
+                    <div>
+                      <p class="tms-label">Key Takeaways</p>
+                      <ul class="tms-takes">
+                      <li><svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="5 12 10 17 19 7"/></svg>Current-year land value trends by region</li>
+                      <li><svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="5 12 10 17 19 7"/></svg>What&rsquo;s driving (or dragging on) demand this cycle</li>
+                      <li><svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="5 12 10 17 19 7"/></svg>A practical outlook for the coming 12 months</li>
+                      </ul>
+                    </div>
+                    <div class="tms-best">
+                      <p class="tms-label">Best For</p>
+                      <p>Annual conferences, recurring industry events, association keynotes</p>
+                      <a class="btn btn-ghost" href="#tmdPanel-contact" data-goto="Contact" data-topic="4">Request This Topic</a>
+                    </div>
+                  </div>
+                </div>
+              </details>
+              <details class="tms-topic">
+                <summary>
+                  <span>
+                    <h3 class="tms-ttl">Technology in Agriculture: Where Are We At and Where Are We Going</h3>
+                    <p class="tms-tag">Agriculture remains among the least digitized industries in most industry reports: why is that, and how is that changing?</p>
+                  </span>
+                  <svg class="tms-chev" viewBox="0 0 24 24" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+                </summary>
+                <div class="tms-topicbody">
+                  <p>Dave provides perspective that covers the gap between technology development and actual boots-on-the-ground implementation. Audiences are provided the success stories for digitization in agriculture with the on-farm perspective on why these technologies have worked. The challenges for digitizing agriculture are more nuanced and interesting to explore. The integration of AI into agriculture decision making will have a similar profile of successes and challenges. Ideal for event organizers that want to provide their audiences with vision and perspective on how a fast-changing technology landscape will impact agriculture.</p>
+                  <div class="tms-topicgrid">
+                    <div>
+                      <p class="tms-label">Key Takeaways</p>
+                      <ul class="tms-takes">
+                      <li><svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="5 12 10 17 19 7"/></svg>Historical perspective on technology deployment in agriculture</li>
+                      <li><svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="5 12 10 17 19 7"/></svg>A vision for AI-based acceleration</li>
+                      <li><svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="5 12 10 17 19 7"/></svg>Perspectives on ag technology drawing from examples, specifically changes from global battlefields</li>
+                      </ul>
+                    </div>
+                    <div class="tms-best">
+                      <p class="tms-label">Best For</p>
+                      <p>Annual conferences, recurring industry events, association keynotes</p>
+                      <a class="btn btn-ghost" href="#tmdPanel-contact" data-goto="Contact" data-topic="5">Request This Topic</a>
+                    </div>
+                  </div>
+                </div>
+              </details>
+              <details class="tms-topic">
+                <summary>
+                  <span>
+                    <h3 class="tms-ttl">Consumer Trends Impacting Farmland and Agricultural Production</h3>
+                    <p class="tms-tag">The consumer market is demanding a different set of characteristics from their food: what is the response and impact moving from low-cost to consumer-connected supply chains?</p>
+                  </span>
+                  <svg class="tms-chev" viewBox="0 0 24 24" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+                </summary>
+                <div class="tms-topicbody">
+                  <p>The &lsquo;Make America Healthy Again&rsquo; movement has highlighted a deeper dynamic in global food production; consumers want a robust connection with their food. Dave walks audiences through the commoditization of food production driven by incentives to reduce costs and enhance convenience, and how the current consumer landscape is changing that dynamic. This is creating significant opportunities for agricultural producers and landowners to realize value.</p>
+                  <div class="tms-topicgrid">
+                    <div>
+                      <p class="tms-label">Key Takeaways</p>
+                      <ul class="tms-takes">
+                      <li><svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="5 12 10 17 19 7"/></svg>What happened disconnecting the farm from the fork</li>
+                      <li><svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="5 12 10 17 19 7"/></svg>Data-driven perspective on more connected supply chains like organically certified products</li>
+                      <li><svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="5 12 10 17 19 7"/></svg>Policy drivers that supported commoditization of food and how they are unwinding</li>
+                      </ul>
+                    </div>
+                    <div class="tms-best">
+                      <p class="tms-label">Best For</p>
+                      <p>Annual conferences, recurring industry events, association keynotes</p>
+                      <a class="btn btn-ghost" href="#tmdPanel-contact" data-goto="Contact" data-topic="6">Request This Topic</a>
+                    </div>
+                  </div>
+                </div>
+              </details>
+              <details class="tms-topic">
+                <summary>
+                  <span>
+                    <h3 class="tms-ttl">Integrating Farmland, Agriculture, and Energy Production</h3>
+                    <p class="tms-tag">Land is one of the fundamental pillars of all economic development: optimized agricultural systems are being deployed to produce energy along with calories, creating significant opportunity.</p>
+                  </span>
+                  <svg class="tms-chev" viewBox="0 0 24 24" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+                </summary>
+                <div class="tms-topicbody">
+                  <p>A customizable keynote that discusses how energy production has become a core component of farmland and agricultural systems, the policy dynamics that are impacting this integration, and visionary scenarios that may be realized based on pragmatic data analysis. Ideal for event organizers that want to explore the integration of land and energy systems for their audiences.</p>
+                  <div class="tms-topicgrid">
+                    <div>
+                      <p class="tms-label">Key Takeaways</p>
+                      <ul class="tms-takes">
+                      <li><svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="5 12 10 17 19 7"/></svg>US feed grain production efficiency has accelerated to the point of diverting calories toward energy production</li>
+                      <li><svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="5 12 10 17 19 7"/></svg>Exploring the impact of global regulation on carbon on farmland revenue streams</li>
+                      <li><svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="5 12 10 17 19 7"/></svg>Practical scenarios for farmland and agriculture as energy production increases over the coming decades</li>
+                      </ul>
+                    </div>
+                    <div class="tms-best">
+                      <p class="tms-label">Best For</p>
+                      <p>Annual conferences, recurring industry events, association keynotes</p>
+                      <a class="btn btn-ghost" href="#tmdPanel-contact" data-goto="Contact" data-topic="7">Request This Topic</a>
+                    </div>
+                  </div>
+                </div>
+              </details>
+              </div>
+            </div>
+          </section>
+
+          <!-- ===== 4. VIDEOS: past engagements ===== -->
+          <section class="tmd-panel" data-label="Videos" id="tmdPanel-videos" role="tabpanel" tabindex="-1" hidden>
+            <h2 class="tmd-h2">Past Engagements</h2>
+            <div class="tms-reel">
+              <a class="tms-vid" href="#">
+                <span class="tms-media">
+                  <img src="../assets/pc-expo.webp" alt="" loading="lazy" decoding="async" />
+                  <span class="tms-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg></span>
+                  <span class="tms-dur"><span class="sr-only">Length </span>~27 min</span>
+                </span>
+                <span class="tms-vidtype">Live &middot; Main Stage</span>
+                <span class="tms-vidtitle">2025 Land Expo Main Stage</span>
+              </a>
+              <a class="tms-vid" href="#">
+                <span class="tms-media">
+                  <img src="../assets/pc-hero2.jpg" alt="" loading="lazy" decoding="async" />
+                  <span class="tms-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg></span>
+                  <span class="tms-dur"><span class="sr-only">Length </span>~44 min</span>
+                </span>
+                <span class="tms-vidtype">Live</span>
+                <span class="tms-vidtitle">2025 Land Expo Breakout Session</span>
+              </a>
+              <a class="tms-vid" href="#">
+                <span class="tms-media">
+                  <img src="../assets/pc-culture-field.webp" alt="" loading="lazy" decoding="async" />
+                  <span class="tms-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg></span>
+                  <span class="tms-dur"><span class="sr-only">Length </span>~25 min</span>
+                </span>
+                <span class="tms-vidtype">Live</span>
+                <span class="tms-vidtitle">2024 Land Expo Main Stage</span>
+              </a>
+              <a class="tms-vid" href="#">
+                <span class="tms-media">
+                  <img src="../assets/pc-hero6.jpg" alt="" loading="lazy" decoding="async" />
+                  <span class="tms-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg></span>
+                  <span class="tms-dur"><span class="sr-only">Length </span>~43 min</span>
+                </span>
+                <span class="tms-vidtype">Live / Panel</span>
+                <span class="tms-vidtitle">2024 Land Expo Breakout Session 1</span>
+              </a>
+              <a class="tms-vid" href="#">
+                <span class="tms-media">
+                  <img src="../assets/pc-hero8.jpg" alt="" loading="lazy" decoding="async" />
+                  <span class="tms-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg></span>
+                  <span class="tms-dur"><span class="sr-only">Length </span>~42 min</span>
+                </span>
+                <span class="tms-vidtype">Live</span>
+                <span class="tms-vidtitle">2024 Land Expo Breakout Session 2</span>
+              </a>
+              <a class="tms-vid" href="#">
+                <span class="tms-media">
+                  <img src="../assets/pc-legacy-field.webp" alt="" loading="lazy" decoding="async" />
+                  <span class="tms-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg></span>
+                  <span class="tms-dur"><span class="sr-only">Length </span>~45 min</span>
+                </span>
+                <span class="tms-vidtype">Live / Panel</span>
+                <span class="tms-vidtitle">2023 Land Expo Breakout Session 1</span>
+              </a>
+              <a class="tms-vid" href="#">
+                <span class="tms-media">
+                  <img src="../assets/pc-hero9.jpg" alt="" loading="lazy" decoding="async" />
+                  <span class="tms-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg></span>
+                  <span class="tms-dur"><span class="sr-only">Length </span>~47 min</span>
+                </span>
+                <span class="tms-vidtype">Live</span>
+                <span class="tms-vidtitle">2023 Land Expo Breakout Session 2</span>
+              </a>
+              <a class="tms-vid" href="#">
+                <span class="tms-media">
+                  <img src="../assets/pc-trip-silos.jpg" alt="" loading="lazy" decoding="async" />
+                  <span class="tms-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg></span>
+                  <span class="tms-dur"><span class="sr-only">Length </span>~33 min</span>
+                </span>
+                <span class="tms-vidtype">Live</span>
+                <span class="tms-vidtitle">2022 Land Expo Main Stage</span>
+              </a>
+              <a class="tms-vid" href="#">
+                <span class="tms-media">
+                  <img src="../assets/farmland_fundamentals.png" alt="" loading="lazy" decoding="async" />
+                  <span class="tms-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg></span>
+                  <span class="tms-dur"><span class="sr-only">Length </span>~4:40</span>
+                </span>
+                <span class="tms-vidtype">Studio</span>
+                <span class="tms-vidtitle">PC Edu Ep. 1: &ldquo;$4 Trillion Asset Class&rdquo;</span>
+              </a>
+              <a class="tms-vid" href="#">
+                <span class="tms-media">
+                  <img src="../assets/pc-heritage-cap.png" alt="" loading="lazy" decoding="async" />
+                  <span class="tms-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg></span>
+                  <span class="tms-dur"><span class="sr-only">Length </span>~4:45</span>
+                </span>
+                <span class="tms-vidtype">Studio</span>
+                <span class="tms-vidtitle">PC Edu Ep. 7: Farm Crisis to Modern Ag</span>
+              </a>
+            </div>
+          </section>
+
+          <!-- ===== 5. CONTACT: speaking request ===== -->
+          <section class="tmd-panel" data-label="Contact" id="tmdPanel-contact" role="tabpanel" tabindex="-1" hidden>
+            <div class="tms-sec">
+              <h2 class="tmd-h2">Contact Dave</h2>
+              <p class="tmd-formlede">Tell us about your event and we will follow up on availability.</p>
+              <form class="tmd-form" action="#" onsubmit="return false;">
+                <div class="tmd-frow">
+                  <div class="tmd-field">
+                    <label for="bkName">Name</label>
+                    <input id="bkName" name="name" type="text" autocomplete="name" required />
+                  </div>
+                  <div class="tmd-field">
+                    <label for="bkTitle">Title</label>
+                    <input id="bkTitle" name="title" type="text" autocomplete="organization-title" />
+                  </div>
+                  <div class="tmd-field">
+                    <label for="bkOrg">Organization</label>
+                    <input id="bkOrg" name="organization" type="text" autocomplete="organization" />
+                  </div>
+                </div>
+                <div class="tms-frow2">
+                  <div class="tmd-field">
+                    <label for="bkEmail">Email</label>
+                    <input id="bkEmail" name="email" type="email" autocomplete="email" required />
+                  </div>
+                  <div class="tmd-field">
+                    <label for="bkPhone">Phone</label>
+                    <input id="bkPhone" name="phone" type="tel" autocomplete="tel" />
+                  </div>
+                </div>
+                <div class="tmd-frow tms-fgroup">
+                  <div class="tmd-field">
+                    <label for="bkEvent">Event Name</label>
+                    <input id="bkEvent" name="event" type="text" />
+                  </div>
+                  <div class="tmd-field">
+                    <label for="bkDate">Event Date</label>
+                    <input id="bkDate" name="date" type="date" />
+                  </div>
+                  <div class="tmd-field">
+                    <label for="bkCity">Event Location</label>
+                    <input id="bkCity" name="location" type="text" placeholder="City, State" />
+                  </div>
+                </div>
+                <div class="tmd-frow">
+                  <div class="tmd-field">
+                    <label for="bkFormat">Format</label>
+                    <select id="bkFormat" name="format">
+                      <option value="">Select a format</option>
+                      <option>Keynote / Main Stage</option>
+                      <option>Breakout Session</option>
+                      <option>Panel</option>
+                      <option>Virtual</option>
+                    </select>
+                  </div>
+                  <div class="tmd-field">
+                    <label for="bkAudience">Expected Audience</label>
+                    <select id="bkAudience" name="audience">
+                      <option value="">Select a size</option>
+                      <option>Under 100</option>
+                      <option>100&ndash;250</option>
+                      <option>250&ndash;500</option>
+                      <option>500&ndash;1,000</option>
+                      <option>1,000+</option>
+                    </select>
+                  </div>
+                  <div class="tmd-field">
+                    <label for="bkTopic">Topic of Interest</label>
+                    <select id="bkTopic" name="topic">
+                      <option value="">Select a topic</option>
+                    <option value="1">Farmland: The $4 Trillion Asset Class</option>
+                    <option value="2">From Crisis to Comeback: The 1980s Farm Crisis</option>
+                    <option value="3">Cap Rates, Interest Rates, and Farmland Returns</option>
+                    <option value="4">State of the Farmland Market: Annual Outlook</option>
+                    <option value="5">Technology in Agriculture</option>
+                    <option value="6">Consumer Trends Impacting Farmland</option>
+                    <option value="7">Integrating Farmland, Agriculture, and Energy</option>
+                      <option value="custom">Custom / Not Sure Yet</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="tmd-field">
+                  <label for="bkMsg">Tell Us About Your Event</label>
+                  <textarea id="bkMsg" name="message" rows="5"></textarea>
+                </div>
+                <div class="tmd-fsubmit">
+                  <button class="btn btn-primary" type="submit">Submit Request</button>
+                </div>
+              </form>
+            </div>
+          </section>
+
+        </div>
+
+        <!-- ---- RIGHT RAIL ---- -->
+        <aside class="tmd-rail" aria-label="White papers">
+
+          <!-- White papers, not blogs: the papers the person is credited on, newest first. -->
+          <section class="tmd-rcard" id="tmdPanel-research" data-tab-label="Research">
+            <h2 class="tmd-rtitle">White Papers</h2>
+            <ul class="tmd-posts">
+              <li>
+                <a href="https://peoples-assets.nyc3.cdn.digitaloceanspaces.com/papers/white-paper---perspective-on-foreign-farmland-ownership.pdf" target="_blank" rel="noopener noreferrer">Perspective on Foreign Farmland Ownership<span class="sr-only"> (PDF, opens in a new tab)</span></a>
+                <span class="tms-by">Dave Muth, PhD</span>
+              </li>
+              <li>
+                <a href="https://peoples-assets.nyc3.cdn.digitaloceanspaces.com/papers/white-paper-global-conflict-04232026.pdf" target="_blank" rel="noopener noreferrer">Perspectives on the Impact of Global Conflict on Farmland Returns<span class="sr-only"> (PDF, opens in a new tab)</span></a>
+                <span class="tms-by">Dave Muth, PhD</span>
+              </li>
+              <li>
+                <a href="https://peoples-assets.nyc3.cdn.digitaloceanspaces.com/papers/white-paper---perspective-on-the-'natural-capital'-opportunity-in-farmland.pdf" target="_blank" rel="noopener noreferrer">Perspective on the &lsquo;Natural Capital&rsquo; Opportunity in Farmland<span class="sr-only"> (PDF, opens in a new tab)</span></a>
+                <span class="tms-by">Dave Muth, PhD</span>
+              </li>
+              <li>
+                <a href="https://peoples-assets.nyc3.cdn.digitaloceanspaces.com/papers/white-paper---emerging-business-models-creating-income-for-farmland-ecosystem-services.pdf" target="_blank" rel="noopener noreferrer">Emerging Business Models Creating Income for Farmland Ecosystem Services<span class="sr-only"> (PDF, opens in a new tab)</span></a>
+                <span class="tms-by">Dave Muth, PhD</span>
+              </li>
+              <li>
+                <a href="https://peoples-assets.nyc3.cdn.digitaloceanspaces.com/papers/the-irony-of-the-inflation-reduction-act-for-the-farmland-asset-class-whitepaper---inflation-reduction-act-(pages).pdf" target="_blank" rel="noopener noreferrer">The Irony of the Inflation Reduction Act for the Farmland Asset Class<span class="sr-only"> (PDF, opens in a new tab)</span></a>
+                <span class="tms-by">Dave Muth, PhD</span>
+              </li>
+            </ul>
+            <a class="tmd-railmore" href="./industry-research.html">All Research</a>
+          </section>
+
+        </aside>
+      </div>
+    </div>
+  </main>
+
+
+  <script>
+  (function(){
+    /* ---- SUB-NAV: one tab per panel that exists ------------------------------ */
+    var tabsBox = document.getElementById("tmdTabs");
+    var main    = document.querySelector(".tmd-main");
+    var cols    = document.querySelector(".tmd-cols");
+    var rail    = document.querySelector(".tmd-rail");
+    if(!tabsBox || !main) return;
+
+    var panels = [], tabs = [], keyBound = false;
+
+    function select(i, focusPanel){
+      tabs.forEach(function(t, n){
+        var on = n === i;
+        t.setAttribute("aria-selected", on ? "true" : "false");
+        t.setAttribute("tabindex", on ? "0" : "-1");
+        panels[n].hidden = !on;
+      });
+      if(focusPanel) panels[i].focus();
+    }
+
+    /* Left/right arrow keys walk the tablist, which is what the tab pattern expects. */
+    function onKey(e){
+      var i = tabs.indexOf(document.activeElement);
+      if(i < 0) return;
+      var next = e.key === "ArrowRight" ? i + 1
+               : e.key === "ArrowLeft"  ? i - 1
+               : e.key === "Home"       ? 0
+               : e.key === "End"        ? tabs.length - 1 : -1;
+      if(next < 0 && next !== 0) return;
+      e.preventDefault();
+      next = (next + tabs.length) % tabs.length;
+      tabs[next].focus();
+      select(next);
+    }
+
+    /* ONE PANEL MEANS NO TAB BAR: a lone tablist announces a choice that does not exist, so the bar
+       is REMOVED, not hidden (display:flex beats [hidden]), and the panel drops role, tabindex and
+       aria-labelledby. The tab label (data-label) and the panel's h2 are different CMS fields. */
+    function buildTabs(keepLabel){
+      if(!tabsBox.parentNode) return;
+      panels = [].slice.call(main.querySelectorAll(".tmd-panel[data-label]"));
+      while(tabsBox.firstChild) tabsBox.removeChild(tabsBox.firstChild);
+      tabs = [];
+      if(!panels.length) return;
+
+      if(panels.length < 2){
+        tabsBox.parentNode.removeChild(tabsBox);
+        var only = panels[0];
+        only.removeAttribute("role");
+        only.removeAttribute("tabindex");
+        only.removeAttribute("aria-labelledby");
+        only.hidden = false;
+        return;
+      }
+
+      tabs = panels.map(function(panel, i){
+        var b = document.createElement("button");
+        b.className = "tmd-tab";
+        b.type = "button";
+        b.id = panel.id.replace("tmdPanel-", "tmdTab-");
+        b.setAttribute("role", "tab");
+        b.setAttribute("aria-controls", panel.id);
+        b.textContent = panel.getAttribute("data-label");
+        panel.setAttribute("aria-labelledby", b.id);
+        tabsBox.appendChild(b);
+        b.addEventListener("click", function(){ select(i); });
+        return b;
+      });
+
+      if(!keyBound){ tabsBox.addEventListener("keydown", onKey); keyBound = true; }
+
+      /* KEEP THE SECTION THE READER WAS ON across a rebuild at 1024, matched by LABEL, not index; a
+         label that no longer exists falls back to the first panel. */
+      var want = keepLabel ? panels.map(function(pn){
+        return pn.getAttribute("data-label");
+      }).indexOf(keepLabel) : -1;
+      select(want < 0 ? 0 : want);
+    }
+
+    /* ---- 1023 AND DOWN: LICENSES AND BLOGS ARE TABS, NOT RAIL CARDS ---------- */
+    var movers = [].slice.call(document.querySelectorAll("[data-tab-label]"));
+    movers.forEach(function(s){
+      s._railHome = s.parentNode;
+      s._railNext = s.nextElementSibling;
+    });
+
+    /* ---- THE STRIP READS IN A DIFFERENT ORDER BELOW 1024 --------------------- */
+    var homeOrder = [].slice.call(main.querySelectorAll(".tmd-panel"));
+
+    /* THREE ORDERS, ONE PER STATE: wide is the markup order, mid (768-1023) one row of seven, small
+       (767 and down) the 4 + 3 grid read across. */
+    var midOrder   = ["Biography", "Topics", "Videos", "Contact",
+                      "Research"];
+    var smallOrder = midOrder;
+
+    function orderPanels(stateNow){
+      var here = [].slice.call(main.querySelectorAll(".tmd-panel[data-label]"));
+      var list;
+      if(stateNow !== "wide"){
+        var want = stateNow === "small" ? smallOrder : midOrder;
+        var byLabel = {};
+        here.forEach(function(pn){ byLabel[pn.getAttribute("data-label")] = pn; });
+        list = want.map(function(l){ return byLabel[l]; }).filter(Boolean);
+        here.forEach(function(pn){ if(list.indexOf(pn) < 0) list.push(pn); });
+      } else {
+        list = homeOrder.filter(function(pn){ return pn.parentNode === main; });
+      }
+      /* appendChild MOVES a node that is already in the document, so walking the list in order
+         lands them in that order. */
+      list.forEach(function(pn){ main.appendChild(pn); });
+    }
+
+    function asPanel(s){
+      s.classList.remove("tmd-rcard");
+      s.classList.add("tmd-panel");
+      s.setAttribute("data-label", s.getAttribute("data-tab-label"));
+      s.setAttribute("role", "tabpanel");
+      s.setAttribute("tabindex", "-1");
+      s.hidden = true;
+      var t = s.querySelector(".tmd-rtitle");
+      if(t) t.className = "tmd-h2";
+      main.appendChild(s);
+    }
+
+    function asRailCard(s){
+      s.classList.remove("tmd-panel");
+      s.classList.add("tmd-rcard");
+      s.removeAttribute("data-label");
+      s.removeAttribute("role");
+      s.removeAttribute("tabindex");
+      s.removeAttribute("aria-labelledby");
+      s.hidden = false;
+      var t = s.querySelector(".tmd-h2");
+      if(t) t.className = "tmd-rtitle";
+      if(!s._railHome) return;
+      /* The remembered sibling may itself still be out in .tmd-main, in which case it is not a
+         child of the rail and cannot be an insertion reference - appending is then … */
+      var ref = (s._railNext && s._railNext.parentNode === s._railHome) ? s._railNext : null;
+      s._railHome.insertBefore(s, ref);
+    }
+
+    /* AN EMPTY RAIL IS NO RAIL: with zero cards, or below 1024 where both cards are tabs, the track
+       and gap come off. Hidden, not detached: the cards return to it above 1024. */
+    function syncRail(){
+      if(!cols || !rail) return;
+      var empty = !rail.querySelector(".tmd-rcard");
+      rail.hidden = empty;
+      if(empty) cols.classList.add("is-norail");
+      else      cols.classList.remove("is-norail");
+    }
+
+    /* THREE STATES, TWO BREAKPOINTS: 1024 is where the rail exists, 768 is where the strip stops
+       being one row; both are the ladder's in pc.css. */
+    var mqNarrow = window.matchMedia("(max-width: 1023px)");
+    var mqSmall  = window.matchMedia("(max-width: 767px)");
+    var state = null;
+
+    function stateNow(){
+      return mqSmall.matches  ? "small"
+           : mqNarrow.matches ? "mid"
+           :                    "wide";
+    }
+
+    /* GUARDED, so this is safe to call as often as anything wants to. */
+    function apply(){
+      var now = stateNow();
+      if(now === state) return;
+      state = now;
+      var open = tabs.length ? tabs.filter(function(t){
+        return t.getAttribute("aria-selected") === "true";
+      })[0] : null;
+      movers.forEach(now === "wide" ? asRailCard : asPanel);
+      orderPanels(now);
+      syncRail();
+      buildTabs(open ? open.textContent : null);
+    }
+
+    apply();
+
+    /* BOTH KINDS OF LISTENER ON PURPOSE: the MediaQueryList change event is the signal; resize is
+       the fallback, and the guard makes the overlap free. */
+    [mqNarrow, mqSmall].forEach(function(q){
+      if(q.addEventListener)  q.addEventListener("change", apply);
+      else if(q.addListener)  q.addListener(apply);
+    });
+    window.addEventListener("resize", apply);
+
+    /* ---- JUMP LINKS: [data-goto] opens the tab it names -------------------------- */
+    document.addEventListener("click", function(e){
+      var g = e.target.closest ? e.target.closest("[data-goto]") : null;
+      if(!g) return;
+      var want = g.getAttribute("data-goto");
+      var tab = tabs.filter(function(t){ return t.textContent === want; })[0];
+      if(!tab) return;
+      e.preventDefault();
+      tab.click();
+      var topic = g.getAttribute("data-topic");
+      var sel = document.getElementById("bkTopic");
+      if(topic && sel) sel.value = topic;
+      var navH = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--navH")) || 0;
+      window.scrollTo({ top: cols.getBoundingClientRect().top + window.pageYOffset - navH, behavior: "smooth" });
+      var first = document.getElementById("bkName");
+      if(first && want === "Contact") first.focus({ preventScroll: true });
+    });
+  })();
+  </script>
+
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="pff">
+    <div class="pff-main">
+      <!-- connect band on top: logo · newsletter line · subscribe pill -->
+      <div class="pff-inner pff-connect">
+        <a class="pff-connect-logo" href="./index.html" aria-label="Peoples Company home">
+          <img src="../shared/logos/pc_logo_07162c.png" alt="Peoples Company" />
+        </a>
+        <!-- nbsp binds the tail so the ONLY place this can break is after "Subscribe".
+             Keeps one line where it fits (>=1536) instead of a hard <br> everywhere. -->
+        <p class="pff-connect-line">Stay Connected and Subscribe to&nbsp;Our&nbsp;Newsletter.</p>
+        <form class="pff-subform" action="#" onsubmit="return false;" aria-label="Newsletter signup">
+          <input type="email" placeholder="Email Address" aria-label="Email address" required />
+          <button type="submit">Subscribe</button>
+        </form>
+      </div>
+
+      <div class="pff-inner pff-grid">
+        <div class="pff-brand pff-col">
+          <!-- Second lockup, shown only at 640-767 (see .pff-brand-logo in pc.css), where the design
+             puts it between the rule and "Corporate Office". -->
+          <a class="pff-brand-logo" href="./index.html" aria-label="Peoples Company home">
+            <img src="../shared/logos/pc_logo_07162c.png" alt="Peoples Company" />
+          </a>
+          <h3>Corporate Office</h3>
+          <!-- Each part is wrapped in a <span> so the 900-1023 layout can run them along one row
+             separated by "|" (CSS can't attach a separator to a bare text node). -->
+          <p class="pff-contact">
+            <span>1108 S 44th St, Ste 102</span><br />
+            <span>Cumming, IA 50061</span><br />
+            <span><b><a href="tel:+18558005263">855.800.LAND</a></b></span><br />
+            <span><a href="mailto:Info@PeoplesCompany.com">Info@PeoplesCompany.com</a></span>
+          </p>
+          <div class="pff-cta">
+            <a class="btn btn-subscribe" href="./contact.html">Connect with our Team</a>
+          </div>
+        </div>
+
+        <nav class="pff-col" aria-label="Real Estate">
+          <h3>Real Estate</h3>
+          <ul>
+            <li><a href="./listings.html">Traditional Search</a></li>
+            <li><a href="./internal.html">AI Search</a></li>
+            <li><a href="./internal.html">Interactive Map</a></li>
+            <li><a href="./internal.html">Auctions</a></li>
+            <li><a href="./auction-results.html">Auction Results</a></li>
+            <li><a href="./team.html">Find An Agent</a></li>
+          </ul>
+        </nav>
+
+        <nav class="pff-col" aria-label="The Company">
+          <h3>The Company</h3>
+          <ul>
+            <li><a href="./about.html">Overview</a></li>
+            <li><a href="./industry-collaboration.html">Industry Collaboration</a></li>
+            <li><a href="./team.html">Our Team</a></li>
+            <li><a href="./contact.html">Offices</a></li>
+            <li><a href="./culture.html">Culture</a></li>
+            <li><a href="./careers.html">Careers</a></li>
+          </ul>
+        </nav>
+
+        <nav class="pff-col" aria-label="What We Do">
+          <h3>What We Do</h3>
+          <ul>
+            <li><a href="./land-brokerage-and-auctions.html">Land Brokerage &amp; Auctions</a></li>
+            <li><a href="./agricultural-appraisal.html">Agricultural Appraisal</a></li>
+            <li><a href="./land-management.html">Land Management</a></li>
+            <li><a href="./energy-management.html">Energy Management</a></li>
+            <li><a href="./crop-insurance.html">Crop Insurance</a></li>
+            <li><a href="./capital-markets.html">Capital Markets</a></li>
+            <li><a href="./corporate-services.html">Corporate Services</a></li>
+          </ul>
+        </nav>
+
+        <nav class="pff-col" aria-label="Data &amp; Insights">
+          <h3>Data &amp; Insights</h3>
+          <ul>
+            <li><a href="./farmland-data.html">Farmland Data</a></li>
+            <li><a href="./industry-research.html">Industry Research</a></li>
+            <li><a href="./nlv.html">National Land Values</a></li>
+            <li><a href="./blog.html">Blog</a></li>
+            <li><a href="./internal.html">Case Studies</a></li>
+            <li><a href="./industry-recognition.html">Industry Recognition</a></li>
+          </ul>
+        </nav>
+      </div>
+    </div>
+
+    <div class="pff-bottom">
+      <div class="pff-bottom-inner">
+        <span class="copy">© 2026 Peoples Company</span>
+
+        <span class="legal-links">
+          <a href="./legal.html#privacy-notice">Privacy Notice</a>
+          <a href="./legal.html#disclaimer">Disclaimer</a>
+          <a href="./legal.html#equal-opportunity">Equal Opportunity</a>
+        </span>
+
+        <span class="pff-social">
+          <a href="https://www.facebook.com/peoplescompany/" target="_blank" rel="noopener noreferrer" aria-label="Facebook (opens in a new tab)"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M13.5 21v-8h2.7l.4-3.1h-3.1V7.9c0-.9.25-1.5 1.55-1.5H17V3.6c-.3 0-1.3-.13-2.46-.13-2.44 0-4.1 1.49-4.1 4.22v2.35H7.7V13h2.74v8h3.06z"/></svg></a>
+          <a href="https://x.com/PeoplesCompany" target="_blank" rel="noopener noreferrer" aria-label="X (opens in a new tab)"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 3h3l-6.55 7.48L21.6 21h-5.9l-4.62-6.04L5.8 21H2.8l7-8L2.6 3h6.05l4.18 5.52L17.5 3zm-1.05 16.2h1.66L7.6 4.7H5.82l10.63 14.5z"/></svg></a>
+          <a href="https://www.instagram.com/peoplescompany/" target="_blank" rel="noopener noreferrer" aria-label="Instagram (opens in a new tab)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></a>
+          <a href="https://www.linkedin.com/company/peoples-company" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn (opens in a new tab)"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6.94 5A1.94 1.94 0 113 5a1.94 1.94 0 013.94 0zM3.4 8.5h3.1V21H3.4V8.5zM9.1 8.5h2.97v1.7h.04c.41-.78 1.42-1.6 2.93-1.6 3.13 0 3.71 2.06 3.71 4.74V21h-3.1v-5.4c0-1.29-.02-2.95-1.8-2.95-1.8 0-2.08 1.4-2.08 2.85V21H9.1V8.5z"/></svg></a>
+          <a href="https://www.youtube.com/@PeoplesCo" target="_blank" rel="noopener noreferrer" aria-label="YouTube (opens in a new tab)"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M23 12s0-3.2-.4-4.7c-.23-.83-.9-1.5-1.73-1.72C19.36 5.2 12 5.2 12 5.2s-7.36 0-8.87.38c-.83.22-1.5.9-1.73 1.72C1 8.8 1 12 1 12s0 3.2.4 4.7c.23.83.9 1.5 1.73 1.72C4.64 18.8 12 18.8 12 18.8s7.36 0 8.87-.38c.83-.22 1.5-.9 1.73-1.72C23 15.2 23 12 23 12zM9.75 15.02V8.98L15 12l-5.25 3.02z"/></svg></a>
+        </span>
+
+      </div>
+    </div>
+  </footer>
+
+  <!-- Announcement toast (floating, bottom-right; minimizes to a reopenable "Auction Alerts" handle). -->
+  <aside class="pc-toast" id="pcToast" role="region" aria-label="Site announcement">
+    <svg class="pc-toast-ico" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11v2a1 1 0 0 0 1 1h3l4 3V7L7 10H4a1 1 0 0 0-1 1Z"/><path d="M16 9a4 4 0 0 1 0 6"/><path d="M19 6.5a8 8 0 0 1 0 11"/></svg>
+    <div class="pc-toast-body">
+      <p><strong>AUCTIONS TODAY AT 10&nbsp;AM (CT)</strong><br>
+        <a href="./internal.html">136.57 Acres M/L in Wayne County IA</a><br>
+        <a href="./internal.html"><em>WATCH</em></a><br>
+        <a href="./internal.html">804 Acres M/L in Juneau County WI</a><br>
+        <a href="./internal.html"><em>WATCH</em></a>
+      </p>
+    </div>
+    <button class="pc-toast-x" type="button" aria-label="Minimize announcement">&times;</button>
+  </aside>
+
+  <!-- Reopen handle: hovers on the right edge. Hidden above 1279px, where the card starts
+       open; at <=1279px the JS starts minimized and this handle shows instead. -->
+  <button class="pc-toast-reopen" id="pcToastReopen" type="button" aria-label="Show announcement" hidden>
+    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11v2a1 1 0 0 0 1 1h3l4 3V7L7 10H4a1 1 0 0 0-1 1Z"/><path d="M16 9a4 4 0 0 1 0 6"/><path d="M19 6.5a8 8 0 0 1 0 11"/></svg>
+    <span>Auction Alerts</span>
+  </button>
+
+  <script>
+    // Mega-menu nav built from the real IA. "The Company" panel carries three
+    // affiliation badges on the right (this tab only).
+    (function(){
+      var IAA_SVG = '<svg viewBox="0 0 64 64" width="30" height="30" aria-hidden="true"><circle cx="32" cy="26" r="14" fill="none" stroke="currentColor" stroke-width="1.6"/><ellipse cx="32" cy="26" rx="6" ry="14" fill="none" stroke="currentColor" stroke-width="1.1"/><line x1="18" y1="26" x2="46" y2="26" stroke="currentColor" stroke-width="1.1"/><path d="M20 19 Q32 23 44 19" fill="none" stroke="currentColor" stroke-width="1"/><path d="M20 33 Q32 29 44 33" fill="none" stroke="currentColor" stroke-width="1"/><path d="M32 45 C24 43 18 47 15 55 C24 55 30 52 32 45Z" fill="currentColor"/><path d="M32 45 C40 43 46 47 49 55 C40 55 34 52 32 45Z" fill="currentColor"/><line x1="32" y1="43" x2="32" y2="55" stroke="currentColor" stroke-width="1.3"/></svg>';
+      var EXPO_SVG = '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v5"/><circle cx="12" cy="10" r="2.6"/><path d="M7.5 19c0-2.5 2-4.4 4.5-4.4s4.5 1.9 4.5 4.4"/><path d="M4.5 8l2 1M19.5 8l-2 1"/></svg>';
+
+      var NAV = [
+        { label: "Real Estate", cols: [
+          { h: "For Sale", items: [{ t: "Traditional Search", href: "./listings.html" },"AI Search","Interactive Map"] },
+          { h: "Auctions", items: ["Upcoming Auctions",{ t: "Auction Results", href: "./auction-results.html" }] },
+          { h: "Available Now", kpis: [
+            { v: "161", l: "For Sale" },
+            { v: "48", l: "Upcoming Auctions" },
+            { v: "42,783±", l: "Total Acres" },
+            { v: "15", l: "States" }
+          ]}
+        ]},
+        { label: "The Company", cols: [
+          { h: "The Company", items: [
+            { t: "Overview", href: "./about.html" },
+            { t: "Industry Collaboration", href: "./industry-collaboration.html" },
+            { t: "Our Team", href: "./team.html" },
+            { t: "Offices", href: "./contact.html" },
+            { t: "Culture", href: "./culture.html" },
+            { t: "Careers", href: "./careers.html" }
+          ] },
+          { h: "Our Clients", items: ["Operators","Landowners","Professional Advisors","Financial Advisors","High-Net-Worth Investors","Institutional Investors"] },
+          { affil: true }
+        ]},
+        { label: "What We Do", cols: [
+          { svc: [ { name: "Land Brokerage & Auctions", href: "./land-brokerage-and-auctions.html", items: ["Buy","Sell",{ t: "Find An Agent", href: "./team.html" }] } ]},
+          { svc: [ { name: "Land Management", href: "./land-management.html", items: ["Management Approach","Consulting","Request An Assessment"] } ]},
+          { svc: [ { name: "Agricultural Appraisal", href: "./agricultural-appraisal.html", items: [{ t: "Order An Appraisal", href: "./agricultural-appraisal.html" }] } ]},
+          { svc: [ { name: "Energy Management", href: "./energy-management.html" }, { name: "Crop Insurance", href: "./crop-insurance.html" }, { name: "Capital Markets", href: "./capital-markets.html" }, { name: "Corporate Services", href: "./corporate-services.html" } ]}
+        ]},
+        { label: "Data & Insights", cols: [
+          { h: "Data & Insights", items: [{ t: "Farmland Data", href: "./farmland-data.html" },{ t: "Industry Research", href: "./industry-research.html" },{ t: "National Land Values", href: "./nlv.html" },{ t: "Blog", href: "./blog.html" },"Case Studies",{ t: "Industry Recognition", href: "./industry-recognition.html" }] },
+          { h: "Latest Blogs", latest: [
+            { t: "Harvest Season on Leased Ground: A Checklist for Landowners", href: "./blog-story.html" },
+            { t: "Online, Live, or Hybrid: Choosing the Right Auction Format for Your Farm", href: "./blog-story.html" },
+            { t: "Pasture and Grazing Land: What Drives Value Outside the Row-Crop Belt", href: "./blog-story.html" },
+            { t: "Recreational Land Buyers Are Back: What They Want and What They Pay", href: "./blog-story.html" },
+            { t: "Better Records, Better Decisions", href: "./blog-story.html" }
+          ]},
+          { h: "Latest Insights", latest: [
+            { t: "Farmland Fundamentals: Understanding the Asset Class", href: "https://peoples-assets.nyc3.cdn.digitaloceanspaces.com/papers/farmland-fundamantals-06092026.pdf", ext: true },
+            { t: "Shared DNA: Why Family Offices and Farmland Naturally Align", href: "https://peoples-assets.nyc3.cdn.digitaloceanspaces.com/papers/shared-dna-brochure-04232026.pdf", ext: true },
+            { t: "Perspectives on the Impact of Global Conflict on Farmland Returns", href: "https://peoples-assets.nyc3.cdn.digitaloceanspaces.com/papers/white-paper-global-conflict-04232026.pdf", ext: true },
+            { t: "International Farmland Markets", href: "https://peoples-assets.nyc3.cdn.digitaloceanspaces.com/papers/iaa-white-paper-(pages).pdf", ext: true },
+            { t: "A New Era of Capital in Farmland: From Opportunistic to Long-Duration Investors", href: "https://peoples-assets.nyc3.cdn.digitaloceanspaces.com/papers/a-new-era-of-capital-in-farmland-pages.pdf", ext: true }
+          ]}
+        ]}
+      ];
+      function esc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;"); }
+      function badgeHTML(b){
+        var emb;
+        if(b.type === "iaa"){ return '<a class="pcf-badge pcf-badge-logo iaa" href="./international-ag-alliance.html" aria-label="International Ag Alliance"><img src="../assets/iaa.png" alt="International Ag Alliance" onerror="this.parentElement.style.display=\'none\'" /></a>'; }
+        if(b.type === "expo"){ return '<a class="pcf-badge pcf-badge-logo expo" href="./land-investment-expo.html" aria-label="Land Investment Expo"><span class="emb">'+EXPO_SVG+'</span><span class="blabel">'+esc(b.label)+'</span></a>'; }
+        // american farmland owner — real horizontal logo (assets/afo.png)
+        return '<a class="pcf-badge pcf-badge-logo afo" href="./american-farmland-owner.html" aria-label="American Farmland Owner"><img src="../assets/afo.png" alt="American Farmland Owner" onerror="this.parentElement.style.display=\'none\'" /></a>';
+      }
+      function colHTML(c){
+        if(c.latest){
+          var li = c.latest.map(function(r){
+            return '<li><a href="'+r.href+'"'+(r.ext ? ' target="_blank" rel="noopener noreferrer"' : '')+'>'+esc(r.t)+'</a></li>';
+          }).join("");
+          return '<div class="pcf-col pcf-latestcol"><h4>'+esc(c.h)+'</h4><ul class="pcf-latest">'+li+'</ul></div>';
+        }
+        if(c.kpis){
+          var k = c.kpis.map(function(r){ return '<div><dt>'+esc(r.l)+'</dt><dd>'+esc(r.v).replace("±", '<span class="pcf-pm">±</span>')+'</dd></div>'; }).join("");
+          return '<div class="pcf-col pcf-kpicol"><h4>'+esc(c.h)+'</h4><dl class="pcf-kpis">'+k+'</dl></div>';
+        }
+        if(c.affil){
+          return '<div class="pcf-col pcf-notecol pcf-affil"><div class="af-opt af-b af-bv"><div class="af-frame"><h4>Our Affiliations</h4>'
+            + '<div class="af-rowb"><img class="af-logo" src="../assets/expo.png" alt="" /><span class="af-t">Annual farmland investment conference.</span><a class="af-go" href="./land-investment-expo.html">Visit &rsaquo;</a></div>'
+            + '<div class="af-rowb"><img class="af-logo" src="../assets/afo.png" alt="" /><span class="af-t">Weekly landowner news and analysis.</span><a class="af-go" href="./american-farmland-owner.html">Visit &rsaquo;</a></div>'
+            + '<div class="af-rowb"><img class="af-logo af-vert" src="../assets/iaa-vertical.png" alt="" /><span class="af-t">Global coalition of ag land firms.</span><a class="af-go" href="./international-ag-alliance.html">Visit &rsaquo;</a></div>'
+            + '</div></div></div>';
+        }
+        if(c.note){
+          return '<div class="pcf-col pcf-notecol"><p>'+esc(c.note)+'</p></div>';
+        }
+        if(c.badges){
+          return '<div class="pcf-col pcf-badgecol"><div class="pcf-badges">'+ c.badges.map(badgeHTML).join("") +'</div></div>';
+        }
+        if(c.svc){
+          var blocks = c.svc.map(function(s){
+            var sub = (s.items || []).map(function(i){
+              var t = typeof i === "string" ? i : i.t, h = typeof i === "string" ? "./internal.html" : i.href;
+              return '<li><a href="'+h+'">'+esc(t)+'</a></li>'; }).join("");
+            return '<div class="pcf-svcblock">'+
+              '<div class="pcf-svc"><a href="'+(s.href || "./internal.html")+'">'+esc(s.name)+'</a></div>'+
+              (sub ? '<ul class="pcf-sublist">'+sub+'</ul>' : '')+
+            '</div>';
+          }).join("");
+          return '<div class="pcf-col">'+blocks+'</div>';
+        }
+        if(c.h && (!c.items || !c.items.length) && !c.note){
+          return '<div class="pcf-col"><h4 style="border:0;margin-bottom:0;"><a href="./internal.html" style="color:inherit;text-decoration:none;">'+esc(c.h)+'</a></h4></div>';
+        }
+        var links = (c.items || []).map(function(i){
+          var t = typeof i === "string" ? i : i.t, h = typeof i === "string" ? "./internal.html" : i.href;
+          return '<li><a href="'+h+'">'+esc(t)+'</a></li>'; }).join("");
+        var head = c.h ? '<h4>'+esc(c.h)+'</h4>'
+                       : (c.spacer ? '<h4 class="pcf-h4-ghost" aria-hidden="true">&nbsp;</h4>' : '');
+        var note = c.note ? '<p class="soft">'+esc(c.note)+'</p>' : '';
+        return '<div class="pcf-col">'+head+(links ? '<ul>'+links+'</ul>' : '')+note+'</div>';
+      }
+      // Top level is a TRIGGER, not a destination: a <button>, so clicking opens the panel
+      // instead of navigating. It must not be an <a href>, which would reload the page on
+      // click and leave the panel reachable only by hovering.
+      function itemHTML(n){
+        return '<li><button class="pcf-menu-btn" type="button" aria-haspopup="true" aria-expanded="false">'+
+            esc(n.label)+
+          '</button>'+
+          '<div class="pcf-mega" role="menu" aria-label="'+esc(n.label)+'">'+
+            '<div class="pcf-mega-in">'+n.cols.map(colHTML).join("")+'</div>'+
+          '</div></li>';
+      }
+      var mount = document.getElementById("pcfMenus");
+      if(mount) mount.innerHTML = NAV.map(itemHTML).join("");
+
+      // Hamburger drawer content — SAME colHTML() as the mega panels, so the two can never
+      // drift apart. Each top-level section becomes a heading with its columns beneath.
+      var drawer = document.querySelector("#navDrawer .pcf-drawer-in");
+      if(drawer){
+        // Each section carries a slug class ("sec-the-company") so per-section drawer
+        // layout can be targeted BY NAME rather than by nth-of-type — reordering NAV must
+        // not silently move a layout override onto a different section.
+        function slug(s){
+          return s.toLowerCase().replace(/&/g,"").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
+        }
+        drawer.innerHTML = NAV.map(function(n){
+          return '<section class="pcf-drawer-sec sec-'+slug(n.label)+'">'+
+                   '<h3>'+esc(n.label)+'</h3>'+
+                   '<div class="pcf-drawer-cols">'+n.cols.map(colHTML).join("")+'</div>'+
+                 '</section>';
+        }).join("");
+      }
+    })();
+
+    // SHARED PAGE SCROLL LOCK for the overlays (map layer, hamburger drawer).
+    // `overscroll-behavior: contain` only stops a scroll gesture INSIDE an overlay from
+    // chaining to the page; a wheel over the backdrop still scrolled the document. This
+    // locks the document itself.
+    //
+    // Reference-counted on purpose: the map layer and the drawer can be open at the same
+    // time, and closing one must not unlock the page while the other is still open.
+    //
+    // Uses overflow:hidden on <html> (which preserves scroll position, so nothing needs
+    // restoring) and pads the right by the scrollbar's width, otherwise removing the
+    // scrollbar shifts the whole page sideways as the overlay opens.
+    var pcScrollLock = (function(){
+      var count = 0;
+      var root = document.documentElement;
+      return {
+        on: function(){
+          if(count++ > 0) return;
+          var sbw = window.innerWidth - root.clientWidth;
+          root.style.overflow = "hidden";
+          if(sbw > 0) root.style.paddingRight = sbw + "px";
+        },
+        off: function(){
+          if(count === 0 || --count > 0) return;   // never go negative
+          root.style.overflow = "";
+          root.style.paddingRight = "";
+        }
+      };
+    })();
+
+    // Hamburger open/close — same contract as the search popover and the map layer:
+    // click toggles, Esc closes and returns focus, backdrop/outside click closes.
+    (function(){
+      var btn = document.getElementById("navBurger"),
+          drawer = document.getElementById("navDrawer"),
+          backdrop = document.querySelector(".pcf-drawer-backdrop");
+      if(!btn || !drawer) return;
+
+      function open(){
+        drawer.hidden = false;
+        if(backdrop) backdrop.hidden = false;
+        pcScrollLock.on();
+        btn.setAttribute("aria-expanded", "true");
+        document.addEventListener("keydown", onKey);
+      }
+      function close(returnFocus){
+        drawer.hidden = true;
+        if(backdrop) backdrop.hidden = true;
+        pcScrollLock.off();
+        btn.setAttribute("aria-expanded", "false");
+        document.removeEventListener("keydown", onKey);
+        if(returnFocus) btn.focus();
+      }
+      function onKey(e){ if(e.key === "Escape" || e.key === "Esc") close(true); }
+
+      btn.addEventListener("click", function(){
+        if(btn.getAttribute("aria-expanded") === "true") close(false); else open();
+      });
+      if(backdrop) backdrop.addEventListener("click", function(){ close(false); });
+      // Close on resize past the collapse point, so the drawer can't be left open and
+      // unreachable once the burger is hidden and the inline menus return.
+      // MUST MATCH the hamburger's media query in pc.css — it is 899px. A lower value
+      // makes the drawer close itself on any resize event between that value and 899,
+      // which reads as the drawer never opening at all.
+      var COLLAPSE_AT = 899;
+      window.addEventListener("resize", function(){
+        if(window.innerWidth > COLLAPSE_AT && btn.getAttribute("aria-expanded") === "true") close(false);
+      });
+    })();
+
+    // Mega-menu open/close — same interaction contract as the search popover:
+    // click toggles, Esc closes and returns focus, clicking outside closes.
+    // Hover is re-implemented here (not left to CSS) because the CSS :focus-within rule
+    // would otherwise pin the panel open after a click and defeat click-to-close.
+    (function(){
+      var ul = document.getElementById("pcfMenus");
+      if(!ul) return;
+      var items = [].slice.call(ul.children);
+      if(!items.length) return;
+      ul.classList.add("nav-js");        // hands control to JS — see .nav-js rules in pc.css
+      var locked = null;                 // opened by CLICK: stays open when the pointer leaves
+
+      function btnOf(li){ return li.querySelector(".pcf-menu-btn"); }
+      function setOpen(li){
+        items.forEach(function(x){
+          var on = (x === li);
+          x.classList.toggle("is-open", on);
+          var b = btnOf(x);
+          if(b) b.setAttribute("aria-expanded", on ? "true" : "false");
+        });
+      }
+      function closeAll(returnFocus){
+        var was = locked;
+        locked = null; setOpen(null);
+        if(returnFocus && was){ var b = btnOf(was); if(b) b.focus(); }
+      }
+
+      items.forEach(function(li){
+        var btn = btnOf(li);
+        if(!btn) return;
+        // A click LOCKS this panel open; clicking the same trigger again closes it.
+        // `locked` must only ever be set by a click — if hover also moved it, then moving
+        // the pointer from one title to another would pre-lock the second one, and the
+        // click that followed would read as a second click and close it instead of opening.
+        btn.addEventListener("click", function(){
+          if(locked === li){ locked = null; setOpen(null); }
+          else { locked = li; setOpen(li); }
+        });
+        // Hover previews any panel without taking the lock. On leave, fall back to whatever
+        // is locked (setOpen(null) closes everything when nothing is).
+        li.addEventListener("mouseenter", function(){ setOpen(li); });
+        li.addEventListener("mouseleave", function(){ setOpen(locked); });
+      });
+
+      document.addEventListener("keydown", function(e){
+        if(e.key === "Escape" || e.key === "Esc"){
+          if(locked) closeAll(true); else setOpen(null);
+        }
+      });
+      document.addEventListener("click", function(e){
+        if(!ul.contains(e.target)) closeAll(false);
+      });
+    })();
+
+    // Header height -> --navH (the mobile menu drawer and the sticky offsets read it)
+    (function(){
+      var header = document.querySelector("header.pcf");
+      if(!header) return;
+      function syncNavH(){ document.documentElement.style.setProperty("--navH", header.offsetHeight + "px"); }
+      syncNavH(); window.addEventListener("resize", syncNavH); window.addEventListener("load", syncNavH);
+      var logoImg = header.querySelector("img");
+      if(logoImg && !logoImg.complete) logoImg.addEventListener("load", syncNavH);
+    })();
+
+    // Search: magnifier toggles a text field + submit icon below it
+    (function(){
+      var toggle = document.getElementById("searchToggle");
+      var panel  = document.getElementById("searchPanel");
+      var input  = document.getElementById("searchInput");
+      if(!toggle || !panel) return;
+      function open(){
+        panel.classList.add("open");
+        toggle.setAttribute("aria-expanded", "true");
+        if(input){ input.focus(); }
+        document.addEventListener("mousedown", onOutside);
+        document.addEventListener("keydown", onKey);
+      }
+      function close(returnFocus){
+        panel.classList.remove("open");
+        toggle.setAttribute("aria-expanded", "false");
+        document.removeEventListener("mousedown", onOutside);
+        document.removeEventListener("keydown", onKey);
+        if(returnFocus){ toggle.focus(); }
+      }
+      function onOutside(e){
+        if(!panel.contains(e.target) && !toggle.contains(e.target)){ close(false); }
+      }
+      function onKey(e){
+        if(e.key === "Escape" || e.key === "Esc"){ close(true); }
+      }
+      toggle.addEventListener("click", function(){
+        if(panel.classList.contains("open")){ close(true); } else { open(); }
+      });
+    })();
+
+    // Scroll-reveal (must-have) — reduced-motion safe
+    (function(){
+      var els = document.querySelectorAll(".reveal");
+      var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      if(reduce || !("IntersectionObserver" in window)){
+        els.forEach(function(el){ el.classList.add("in"); });
+        return;
+      }
+      var io = new IntersectionObserver(function(entries){
+        entries.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target); } });
+      }, { threshold: 0.12 });
+      els.forEach(function(el){ io.observe(el); });
+    })();
+
+    // Announcement toast: bottom-right floating card that MINIMIZES to a
+    // right-edge handle (instead of vanishing) so it can be reopened.
+    (function(){
+      var t = document.getElementById("pcToast");
+      if(!t) return;
+      var reopen = document.getElementById("pcToastReopen");
+      var x = t.querySelector(".pc-toast-x");
+      // moveFocus is false for the automatic narrow-viewport minimize below — focusing
+      // the handle on page load would steal focus and jump the page to the right edge.
+      function setMinimized(min, moveFocus){
+        t.hidden = min;
+        if(reopen){ reopen.hidden = !min; }
+        if(moveFocus){
+          var target = min ? reopen : x;
+          if(target){ target.focus(); }
+        }
+      }
+      function minimize(){ setMinimized(true, true); }
+      function restore(){ userChose = true; setMinimized(false, true); }
+      if(x){ x.addEventListener("click", minimize); }
+      if(reopen){ reopen.addEventListener("click", restore); }
+
+      /* Start minimized at <=1279px. */
+      var TOAST_NARROW = 1279, userChose = false;
+      function narrowCheck(){
+        if(window.innerWidth <= TOAST_NARROW && !userChose){ setMinimized(true, false); }
+      }
+      narrowCheck();
+      window.addEventListener("resize", narrowCheck);
+    })();
+  </script>
+</body>
+</html>
