@@ -196,7 +196,9 @@
     .ord-opt input{ flex: none; width: 20px; height: 20px; margin: 2px 0 0; accent-color: var(--pc-navy); }
     .ord-opt label{ font-size: 15px; line-height: 1.45; color: var(--pc-black); }
     .ord-opt input:focus-visible{ outline: 2px solid var(--pc-navy); outline-offset: 2px; }
-    @media (max-width: 399px){ .ord-set > .ea-c3{ grid-column: 1 / -1; } .ord-opts{ grid-template-columns: 1fr; } }
+    /* Paired order-form fields stack at 519 and below; checkbox lists at 399. */
+    @media (max-width: 519px){ .ord-set > .ea-c3{ grid-column: 1 / -1; } }
+    @media (max-width: 399px){ .ord-opts{ grid-template-columns: 1fr; } }
 
 
     /* VIDEO: no section of its own. The hero's Watch the Video button opens theater mode: the
@@ -692,26 +694,17 @@
     #properties .ea-h2{ margin-bottom: var(--space-5); }
     @media (max-width: 1279px){ .ap-flow--3{ column-count: 2; } }
     @media (max-width: 639px){ .ap-flow--2, .ap-flow--3{ column-count: 1; } }
-    /* ORDER NOW THEATER: same mechanic as the video theater (stage grows out of the button, backdrop fades to
-       PC Black, Esc, the close button or a click on the backdrop closes). The stage holds the order form. */
+    /* ORDER NOW THEATER: the video theater's mechanic with the order form in the stage; 10% window buffer on every side. */
     .ord-theater{ position: fixed; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none; margin: 0;
-      padding: var(--space-7); border: 0; background: transparent; color: var(--pc-white); }
+      padding: 10vh 10vw; border: 0; background: transparent; color: var(--pc-white); }
     .ord-theater[open]{ display: grid; place-items: center; }
     .ord-theater::backdrop{ background: rgba(7,22,44,0); transition: background .45s ease; }
     .ord-theater.is-on::backdrop{ background: rgba(7,22,44,.96); }
     .ord-stage{ width: min(760px, 100%); transform-origin: 0 0; }
-    .ord-panel{ position: relative; max-height: calc(100vh - 200px); overflow-y: auto; border-radius: var(--radius-lg);
+    .ord-panel{ position: relative; max-height: calc(80vh - 48px); overflow-y: auto; border-radius: var(--radius-lg);
       background: #fff; color: var(--color-text); padding: var(--space-7) var(--space-7) var(--space-6);
       box-shadow: 0 40px 120px rgba(7,22,44,.6); }
     .ord-title{ margin: 0 0 var(--space-5); font-family: var(--font-serif); font-weight: 500; font-size: 34px; line-height: 1.15; }
-    /* NOT-APPROVED WATERMARK: tells developers this form is a draft and not ready to build. Sticky zero-height
-       anchor so the mark stays centered in the visible panel while the form scrolls; clicks pass through. */
-    .ord-wm{ position: sticky; top: 0; height: 0; z-index: 3; pointer-events: none; user-select: none; opacity: .3; }
-    .ord-wm span{ position: absolute; left: 50%; top: calc((100vh - 200px) / 2); transform: translate(-50%, -50%) rotate(-28deg);
-      display: block; text-align: center; white-space: nowrap; font-family: var(--font-sans); font-weight: 800;
-      font-size: 64px; line-height: 1; letter-spacing: .04em; text-transform: uppercase; color: var(--pc-white);
-      background: rgba(7,22,44,.9); padding: 22px 48px; border-radius: var(--radius-sm); box-shadow: 0 8px 32px rgba(7,22,44,.35); }
-    .ord-wm small{ display: block; margin-top: 10px; font-size: 24px; letter-spacing: .12em; color: var(--pc-blue); }
     .ord-cap{ display: flex; justify-content: flex-end; margin-top: var(--space-5); opacity: 0; transition: opacity .3s ease .35s; }
     .ord-theater.is-on .ord-cap{ opacity: 1; }
     .ord-cap span{ font-size: 14px; color: var(--pc-blue); }
@@ -720,16 +713,29 @@
       color: var(--pc-white); cursor: pointer; font-size: 22px; line-height: 1; }
     .ord-x:hover{ background: rgba(255,255,255,.12); border-color: var(--pc-white); }
     .ord-x:focus-visible{ outline: 2px solid var(--pc-white); outline-offset: 2px; }
-    @media (max-width: 639px), (max-height: 500px){
+    /* 16px fields so iOS Safari does not zoom on focus. */
+    @media (max-width: 767px){
+      .ord-panel{ padding: var(--space-6) var(--space-5) var(--space-5); }
+      .ord-panel .ea-field input, .ord-panel .ea-field select, .ord-panel .ea-field textarea{ font-size: 16px; }
+    }
+    /* 639 and below: the close button sits in the top buffer, clear of the form. */
+    @media (max-width: 639px){
+      .ord-panel{ max-height: 80vh; padding: var(--space-5); }
+      .ord-title{ font-size: 26px; line-height: 1.18; }
+      .ord-cap{ display: none; }
+      .ord-x{ top: max(4px, calc(5vh - 22px)); right: var(--space-3); width: 44px; height: 44px; background: rgba(7,22,44,.72);
+        border-color: rgba(255,255,255,.5); }
+      .ord-panel .ea-form .btn{ justify-self: stretch; width: 100%; }
+    }
+    /* 500 high or less: no room for the buffer, so the form is the whole window. */
+    @media (max-height: 500px){
       .ord-theater{ padding: 0; overflow-y: auto; }
       .ord-stage{ width: 100%; min-height: 100%; }
       .ord-panel{ max-height: none; min-height: 100dvh; border-radius: 0; box-shadow: none; padding: 72px var(--space-5) var(--space-5); }
       .ord-title{ font-size: 26px; line-height: 1.18; }
-      .ord-wm span{ top: 50dvh; font-size: 34px; padding: 14px 28px; }
-      .ord-wm small{ font-size: 15px; }
       .ord-cap{ display: none; }
-      .ord-x{ top: var(--space-3); right: var(--space-3); width: 44px; height: 44px; background: rgba(7,22,44,.72);
-        border-color: rgba(255,255,255,.5); z-index: 1; }
+      .ord-x{ position: fixed; top: var(--space-3); right: var(--space-3); width: 44px; height: 44px; background: rgba(7,22,44,.72);
+        border-color: rgba(255,255,255,.5); z-index: 2; }
     }
     @media (prefers-reduced-motion: reduce){ .ord-theater::backdrop, .ord-cap{ transition: none; } }
     .ap-types{ display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-5); margin-top: var(--space-6); }
@@ -737,10 +743,10 @@
     .ap-type .ea-h3{ margin-top: 0; }
     .ap-type .btn{ align-self: flex-start; margin-top: auto; }
     .ap-type > .btn{ margin-top: var(--space-5); }
-    /* Staggered reveal: a longer, slower rise than the base .reveal; the right-hand cards trail the left by .2s (set inline as --rd). Reduced motion is handled by .reveal in pc.css. */
+    /* Staggered reveal: the right-hand cards trail the left by .2s (--rd, set inline). */
     .ap-type.reveal{ transform: translateY(40px); transition: opacity .8s ease var(--rd, 0s), transform .8s cubic-bezier(.2,.7,.2,1) var(--rd, 0s), translate .25s ease, border-color .25s ease, box-shadow .25s ease; }
     .ap-type.reveal.in{ transform: none; }
-    /* Hover lift, identical on all four cards: rises 2px (via `translate`, so it does not fight the reveal`s `transform`), border deepens to PC Medium Blue, soft navy shadow. */
+    /* Hover lift uses `translate` so it does not fight the reveal's `transform`. */
     .ap-type.reveal.in:hover{ translate: 0 -2px; border-color: var(--pc-medium-blue); box-shadow: 0 18px 40px rgba(7,22,44,.12); }
     @media (prefers-reduced-motion: reduce){ .ap-type.reveal, .ap-type.reveal.in:hover{ opacity: 1; transform: none; translate: none; transition: none; } }
     .ap-when{ width: 100%; margin-top: var(--space-6); border-collapse: collapse; text-align: left; }
@@ -1220,13 +1226,11 @@
     </section>
   </main>
 
-  <!-- ORDER NOW THEATER: opened by the Order Now button in Types of Appraisals. Same mechanic as the video theater,
-       with the order form in the stage. Visual mockup only, no submit. -->
+  <!-- ORDER NOW THEATER: opened by the Order Now button in Types of Appraisals. -->
   <dialog class="ord-theater" id="ord-theater" aria-labelledby="ord-title">
     <button class="ord-x" type="button" data-ord-close aria-label="Close order form">&times;</button>
     <div class="ord-stage">
       <div class="ord-panel">
-        <div class="ord-wm" aria-hidden="true"><span>Not Approved<small>Do Not Build</small></span></div>
         <h2 class="ord-title" id="ord-title">Get a Restricted Appraisal Report</h2>
         <form class="ea-form" action="#" onsubmit="return false;" aria-labelledby="ord-title">
           <fieldset class="ord-set">
@@ -1300,7 +1304,6 @@
     </div>
   </dialog>
 
-  <!-- ================= CREATE ACCOUNT MODAL ================= -->
   <!-- VIDEO THEATER: opened by the hero's Watch the Video button. data-vimeo is the video
        id; the script mounts the player into the stage on open and removes it on close. -->
   <dialog class="ea-theater" id="ea-theater" aria-label="Agricultural Appraisal at Peoples Company" data-vimeo="1221509326">
@@ -2189,7 +2192,6 @@
       });
     })();
 
-    // Scroll-reveal; reduced-motion safe
     (function(){
       var els = document.querySelectorAll(".reveal");
       var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -2235,8 +2237,7 @@
     })();
   </script>
   <script>
-    /* Order Now theater: the stage grows out of the button while the backdrop fades to PC Black.
-       Esc, the close button or a click on the backdrop closes it. */
+    /* Order Now theater: grows out of the button; Esc, the close button or the backdrop closes it. */
     (function(){
       var dlg = document.getElementById("ord-theater");
       var opens = document.querySelectorAll("[data-order-open]");
