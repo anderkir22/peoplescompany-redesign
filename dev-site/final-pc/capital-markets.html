@@ -460,8 +460,11 @@
     .cm-items p{ margin: 0; font-size: 15px; line-height: 1.6; color: var(--pc-black); }
     .cm-struct[id]{ scroll-margin-top: calc(var(--navH) + var(--ea-cta-h) + var(--space-4)); }
     .cm-structs{ display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-5); margin-top: var(--space-7); align-items: stretch; }
-    .cm-chart{ margin: var(--space-4) 0; padding: var(--space-3); background: var(--pc-white); border: 1px solid var(--color-border); }
+    .cm-chart{ margin: var(--space-4) 0; padding: 0; background: var(--pc-white); overflow: hidden; }
     .cm-chart svg, .cm-chart img{ display: block; width: 100%; height: auto; }
+    /* The PNG has 52px of blank margin on the left and a 1px light blue line baked in at x=550 on the right.
+       Crop to x 52..549 of 556 so the axis labels start at the text edge and the gridlines end at it. */
+    @media (min-width: 1536px){ .cm-chart img{ flex: none; max-width: none; width: 111.87%; margin-left: -10.46%; } }
     .cm-chart figcaption{ margin-top: var(--space-2); font-size: 12px; color: var(--pc-black); }
     .cm-struct.ea-duo-card{ padding: 0; overflow: hidden; }
     .cm-struct-ph{ position: relative; height: 150px; background: var(--pc-navy); }
@@ -496,8 +499,35 @@
     .ea-duo-list--4col strong{ display: block; font-weight: 600; }
     /* 1536 and wider: the data card stretches to the height of the text column. */
     @media (min-width: 1536px){
+      /* The data card starts at the first body paragraph (not the eyebrow/H1) and runs to the bottom of the list. */
+      #service .ea-duo--wide{ row-gap: 0; }
+      #service .ea-duo--wide > div:first-child{ display: contents; }
+      #service .ea-duo--wide > div:first-child > *{ grid-column: 1; }
+      #service .ea-duo--wide .cm-datacard{ grid-column: 2; grid-row: 3 / span 3; }
       .cm-datacard{ align-self: stretch; display: flex; flex-direction: column; }
       .cm-datacard .cm-chart{ flex: 1; display: flex; align-items: center; }
+    }
+    /* 1280-1535: same treatment as 1536+. Card starts at the first body paragraph; the PNG's blank left margin and baked-in right line are cropped. */
+    @media (min-width: 1280px) and (max-width: 1535px){
+      #service .ea-duo.ea-duo--wide .cm-datacard{ grid-row: 3 / span 2; }
+      .cm-chart img{ flex: none; max-width: none; width: 111.87%; margin-left: -10.46%; }
+    }
+    /* 1024-1279: smaller card text above the chart; chart cropped so it spans the text width. */
+    @media (min-width: 1024px) and (max-width: 1279px){
+      #service .ea-duo.ea-duo--wide .cm-datacard{ grid-row: 3 / span 2; }
+      .cm-datacard > .ea-p:nth-of-type(2){ font-size: 14px; line-height: 1.6; }
+      .cm-chart img{ flex: none; max-width: none; width: 111.87%; margin-left: -10.46%; }
+    }
+    /* 900-1023: chart cropped so the baked-in light blue line and blank margin are gone and it fills its column. */
+    @media (min-width: 900px) and (max-width: 1023px){ .cm-chart img{ flex: none; max-width: none; width: 111.87%; margin-left: -10.46%; } }
+    /* 640-899: card is stacked and the chart is full width of the card text; same crop. */
+    @media (min-width: 640px) and (max-width: 899px){ .cm-chart img{ flex: none; max-width: none; width: 111.87%; margin-left: -10.46%; } }
+    /* 639 and below: same crop and full-width button (480-639 approved; 320-479 carries the same). */
+    /* 320-479: the data card loses its border, shadow, and padding so its content runs the full text width. */
+    @media (max-width: 479px){ .cm-datacard.ea-duo-card{ border: 0; border-radius: 0; box-shadow: none; padding: 0; } }
+    @media (max-width: 639px){
+      .cm-chart img{ flex: none; max-width: none; width: 111.87%; margin-left: -10.46%; }
+      .cm-datacard .btn{ display: flex; width: 100%; justify-content: center; }
     }
     @media (max-width: 1279px){ .cm-struct-body{ padding: var(--space-5) var(--space-5) var(--space-6); } .cm-min{ left: var(--space-5); } }
     @media (max-width: 1279px){ .cm-min{ flex-direction: column; align-items: flex-start; gap: var(--space-2); } }
@@ -823,6 +853,35 @@
               <li><strong>Portfolio Reporting</strong>Quarterly financials, mid-year reviews, annual portfolio reports and a quarterly newsletter.</li>
           </ul>
           </div>
+          <!--
+            DEVELOPER NOTES: FARMLAND DATA CARD (.cm-datacard). CSS is in the <style> block, search "cm-chart" and "cm-datacard".
+
+            CHART IMAGE (farmland-data-chart.png, 556 x 351)
+            - The PNG has 52px of blank margin on its left and a 1px light blue vertical line baked in at x=550 on its right.
+              CSS crops both: the img is 111.87% wide with margin-left -10.46%, and .cm-chart is overflow:hidden.
+              The visible crop is x 52..549, so the axis labels start at the text edge and the gridlines end at it.
+              Replacing the PNG with a version that has no margin and no right line makes this crop unnecessary:
+              delete the "margin-left: -10.46%" img rules and set the img back to width:100%.
+            - .cm-chart has no border and no padding. The figure is as wide as the card text.
+            - Crop rules apply at every width. (1536+ is inside its own 1536 media query, the others are one rule per width range.)
+
+            POSITION AND SIZE BY WIDTH
+            - 1536+: card sits in the right column. Top edge is level with the FIRST BODY PARAGRAPH (not the eyebrow or H2), bottom edge
+              is level with the bottom of the four-item list. The left column wrapper is display:contents so the card can take
+              grid rows 3 to 5. The card is a flex column that stretches to that height, and the chart is centered in the spare space.
+            - 1280 to 1535: right column, top edge level with the first body paragraph (grid rows 3 and 4). The four-item list spans
+              the full width underneath, so the card ends at the second paragraph.
+            - 1024 to 1279: same as 1280 to 1535. The one line of copy above the chart is 14px (line-height 1.6) instead of 16px.
+            - 900 to 1023: card stacks under the text, full width, copy on the left and the chart on the right, padding 24px.
+            - 640 to 899: card stacks under the text, single column, padding 24px, border kept.
+            - 480 to 639: as 640 to 899, and the "Explore Farmland Data" button is full width with a centered label.
+            - 320 to 479: the card loses its border, border-radius, shadow, and padding, so the content runs the full text width and
+              the chart is as wide as the body copy. The button stays full width.
+
+            LOCKED DECISIONS
+            - No border on the chart at any width.
+            - The card keeps its 1px PC Blue border and padding at 480 and wider, and loses them below 480.
+          -->
           <div class="ea-duo-card cm-datacard reveal" style="--rd:.15s">
             <p class="ea-eyebrow">Farmland Data</p>
             <p class="ea-p">Explore farmland values, cash rent, and returns by state with the FarmWorth&trade; data toolkit.</p>
