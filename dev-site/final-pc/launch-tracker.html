@@ -40,10 +40,15 @@
 
     .lt-bar{ display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-4); margin: 0 0 var(--space-3); font-size: 14px; }
     .lt-count{ margin: 0; font-weight: 600; }
-    .lt-prog{ display: flex; align-items: center; gap: var(--space-2); flex: 1 1 200px; max-width: 360px; font-weight: 600; }
+    .lt-progs{ display: flex; flex-direction: column; gap: var(--space-2); flex: 1 1 200px; max-width: 400px; }
+    .lt-prog{ display: flex; align-items: center; gap: var(--space-2); font-weight: 600; }
     .lt-prog-track{ flex: 1; height: 12px; background: var(--pc-soft-white); border: 1px solid var(--pc-navy); border-radius: var(--radius-pill); overflow: hidden; }
     .lt-prog-fill{ height: 100%; width: 0; background: var(--pc-navy); }
     .lt-prog-txt{ white-space: nowrap; }
+    .lt-p2{ margin: 0; font-size: 13px; font-weight: 600; }
+    .lt-p2-link{ font: inherit; font-weight: 600; padding: 0; margin-left: var(--space-2); color: var(--pc-navy); background: none; border: 0; text-decoration: underline; cursor: pointer; }
+    .lt-p2-link:hover{ color: var(--pc-medium-blue); }
+    .lt-p2-link:focus-visible{ outline: 2px solid var(--pc-navy); outline-offset: 2px; }
     .lt-clear{ font: inherit; font-size: 13px; font-weight: 600; padding: 6px 12px; color: var(--pc-navy); background: var(--pc-white);
       border: 1px solid var(--pc-navy); border-radius: var(--radius-pill); cursor: pointer; }
     .lt-clear:hover{ background: var(--pc-light-blue); }
@@ -90,9 +95,12 @@
 
     <div class="lt-bar">
       <p class="lt-count" id="lt-count" role="status" aria-live="polite"></p>
-      <div class="lt-prog" id="lt-prog">
-        <div class="lt-prog-track" id="lt-prog-track" role="progressbar" aria-label="Rows complete" aria-valuemin="0" aria-valuemax="100"><div class="lt-prog-fill" id="lt-prog-fill"></div></div>
-        <span class="lt-prog-txt" id="lt-prog-txt"></span>
+      <div class="lt-progs">
+        <div class="lt-prog" id="lt-prog">
+          <div class="lt-prog-track" id="lt-prog-track" role="progressbar" aria-label="Rows complete, not counting Phase Two" aria-valuemin="0" aria-valuemax="100"><div class="lt-prog-fill" id="lt-prog-fill"></div></div>
+          <span class="lt-prog-txt" id="lt-prog-txt"></span>
+        </div>
+        <p class="lt-p2"><span id="lt-p2-txt"></span><button class="lt-p2-link" id="lt-p2-link" type="button" aria-pressed="false"></button></p>
       </div>
       <button class="lt-clear" id="lt-clear" type="button">Clear sort and filters</button>
     </div>
@@ -398,7 +406,7 @@
          and re-add the Priority cell (c6) to the row in draw(). The data and PRIORITIES list are kept. */
       { key: "complete",   label: "Complete",    cls: "c-cmp",  type: "check" }
     ];
-    var state = { sortKey: "num", sortDir: 1, f: { complete: "no" } };   /* opens sorted by Task # lowest to highest, showing Complete = no (open work) */
+    var state = { sortKey: "num", sortDir: 1, f: { complete: "no" }, showP2: false };   /* opens sorted by Task # lowest to highest, showing Complete = no (open work) */
 
     function el(tag, cls, text){
       var n = document.createElement(tag);
@@ -422,6 +430,7 @@
     }
 
     function passes(r){
+      if(!state.showP2 && r.noteStatus === "phase-two" && state.f.noteStatus !== "phase-two") return false;   /* Phase Two rows stay hidden until asked for */
       for(var i = 0; i < COLS.length; i++){
         var c = COLS[i], f = state.f[c.key];
         if(!f) continue;
@@ -437,11 +446,10 @@
     function visible(){
       var rows = ROWS.filter(passes);
       /* With no column chosen, fall back to Task # lowest to highest. */
-      if(!state.sortKey){ rows.sort(function(a, b){ return ((a.noteStatus === "phase-two") - (b.noteStatus === "phase-two")) || (parseInt(a.num, 10) || 0) - (parseInt(b.num, 10) || 0) || a.idx - b.idx; }); }
+      if(!state.sortKey){ rows.sort(function(a, b){ return (parseInt(a.num, 10) || 0) - (parseInt(b.num, 10) || 0) || a.idx - b.idx; }); }
       if(state.sortKey){
         var c = COLS.filter(function(x){ return x.key === state.sortKey; })[0];
         rows.sort(function(a, b){
-          if(state.sortKey === "num"){ var pa = a.noteStatus === "phase-two" ? 1 : 0, pb = b.noteStatus === "phase-two" ? 1 : 0; if(pa !== pb) return pa - pb; }   /* Task # sort keeps Phase Two at the bottom */
           var x = rank(c, a[c.key]), y = rank(c, b[c.key]);
           if(x < y) return -1 * state.sortDir;
           if(x > y) return 1 * state.sortDir;
@@ -535,21 +543,29 @@
         s.th.setAttribute("aria-sort", on ? (state.sortDir === 1 ? "ascending" : "descending") : "none");
         s.arrow.textContent = on ? (state.sortDir === 1 ? "▲" : "▼") : "⇅";
       });
-      countEl.textContent = "Showing " + rows.length + " of " + ROWS.length + " rows";
-      /* progress: Complete rows over all rows (ignores filters) */
-      var doneN = ROWS.filter(function(r){ return r.complete; }).length,
-          pct = ROWS.length ? Math.round(doneN / ROWS.length * 100) : 0;
+      var p2n = ROWS.filter(function(r){ return r.noteStatus === "phase-two"; }).length,
+          p2on = state.showP2 || state.f.noteStatus === "phase-two";
+      countEl.textContent = "Showing " + rows.length + " of " + (p2on ? ROWS.length : ROWS.length - p2n) + " rows";
+      document.getElementById("lt-p2-txt").textContent = "Phase Two - " + p2n;
+      var pl = document.getElementById("lt-p2-link");
+      pl.textContent = state.showP2 ? "Hide Phase Two" : "Show Phase Two";
+      pl.setAttribute("aria-pressed", state.showP2 ? "true" : "false");
+      /* progress: Complete rows over all rows that are not Phase Two (ignores filters) */
+      var main = ROWS.filter(function(r){ return r.noteStatus !== "phase-two"; }),
+          doneN = main.filter(function(r){ return r.complete; }).length,
+          pct = main.length ? Math.round(doneN / main.length * 100) : 0;
       document.getElementById("lt-prog-fill").style.width = pct + "%";
       var pt = document.getElementById("lt-prog-track");
       pt.setAttribute("aria-valuenow", pct);
-      pt.setAttribute("aria-valuetext", doneN + " of " + ROWS.length + " rows complete");
+      pt.setAttribute("aria-valuetext", doneN + " of " + main.length + " rows complete");
       document.getElementById("lt-prog-txt").textContent = pct + "% complete";
     }
 
     table.querySelector('.lt-f select[data-key="complete"]').value = "no";
 
+    document.getElementById("lt-p2-link").addEventListener("click", function(){ state.showP2 = !state.showP2; draw(); });
     clearBtn.addEventListener("click", function(){
-      state = { sortKey: "num", sortDir: 1, f: {} };
+      state = { sortKey: "num", sortDir: 1, f: {}, showP2: false };
       table.querySelectorAll(".lt-f input").forEach(function(i){ i.value = ""; });
       table.querySelectorAll(".lt-f select").forEach(function(s){ s.value = ""; });
       draw();
