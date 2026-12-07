@@ -15,9 +15,7 @@
   <!-- Single source of truth for the final PC direction -->
   <link href="pc.css?v=20261106a" rel="stylesheet" />
 
-  <!-- Page-local: white body between the shared header and footer. The wrap uses the
-       shared --site / --rail tokens so its content lines up with the header lockup and
-       footer columns. Type comes from pc.css base styles (h1 = EB Garamond 48px). -->
+  <!-- Page-local: white body between the shared header and footer. The wrap uses the --site / --rail tokens so its content lines up with the header lockup and footer columns. -->
   <style>
     .internal-body{ background:#fff; min-height:60vh; }
     /* Section rhythm matches the service pages (.ea-sec): 96px above and below at 640+, 48px below 640. */
@@ -25,9 +23,7 @@
     @media (max-width: 639px){ .internal-wrap{ padding-top: var(--space-7); padding-bottom: var(--space-7); } }
     .internal-wrap p{ font-size: var(--body); line-height: 1.7; color: var(--color-text-muted);
       margin: var(--space-4) 0 0; }
-    /* -- INDUSTRY COLLABORATION HUB ----------------------------------------------
-       Intro on top, then one card per network brand: photo (logo on a white plate in
-       the lower-right corner), name, summary, Learn More. Three across, stacked below 1024. */
+    /* Hub card rules (.ic-grid, .ic-card, .ic-photo, .ic-badge, .ic-body): not used on this page. */
     .ic-grid{ display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-5);
       margin: var(--space-7) 0 0; padding: 0; list-style: none; }
     .ic-card{ display: flex; flex-direction: column; background: var(--pc-white);
@@ -44,37 +40,34 @@
     .ic-body .btn{ align-self: flex-start; margin-top: auto; }
     .ic-body p + .btn{ margin-top: var(--space-5); }
     @media (max-width: 1023px){ .ic-grid{ grid-template-columns: minmax(0, 1fr); } }
-    /* United by Shared Values: copy left, the firms list in a bordered card right. Stacks below 1024. */
+    /* United by Shared Values: copy and photo on top, firm logos below. Stacks below 1024. */
     .ic-united{ margin-top: 0; }
     .ic-united h2{ margin: 0; font-family: var(--font-serif); font-weight: 500; font-size: 36px; line-height: 1.14; }
     .internal-wrap .ic-united p{ margin: var(--space-4) 0 0; }
     .internal-wrap .ic-united h2 + p{ margin-top: var(--space-5); }
-    /* Copy left, photo right. Photo stretches to the copy height. Photo is an amber placeholder (deliberately NOT a brand color, so unfilled slots stand out; PC Black tag on it is about 11:1). Delete .ic-ph-tag and the amber fill when the photo lands. Stacks below 1024. */
+    /* Copy left, photo right. Photo stretches to the copy height (object-fit: cover). Stacks below 1024. */
     .ic-united-top{ display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: var(--space-7); align-items: stretch; }
-    .ic-united-photo{ position: relative; margin: 0; min-height: 240px; border-radius: var(--radius-lg); overflow: hidden; background: #FFB000; }
-    .ic-united-photo img{ display: block; width: 100%; height: 100%; object-fit: cover; }
-    .ic-ph-tag{ position: absolute; top: var(--space-4); left: var(--space-4); right: var(--space-4); padding: 8px 10px; border: 1px dashed var(--pc-black);
-      border-radius: var(--radius-sm); font: 600 11px/1.4 var(--font-sans); letter-spacing: .06em; text-transform: uppercase; color: var(--pc-black); }
+    .ic-united-photo{ position: relative; margin: 0; min-height: 240px; border-radius: var(--radius-lg); overflow: hidden; background: var(--pc-navy); }
+    /* Crop anchored 20% from the left edge: the wall screen and the left side of the table stay in frame. */
+    .ic-united-photo img{ display: block; width: 100%; height: 100%; object-fit: cover; object-position: 20% 50%; }
     @media (max-width: 1023px){ .ic-united-top{ grid-template-columns: minmax(0, 1fr); gap: var(--space-5); } .ic-united-photo{ aspect-ratio: 3 / 2; } }
     .ic-firms{ margin-top: var(--space-8); }
     /* Heading is visually hidden but kept for screen readers. */
     .ic-firms h3{ position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; }
-    /* Two rows of six logos, no state groupings and no card outlines. */
+    /* Twelve logos, no state groupings and no card outlines. */
     .ic-logos{ display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 20px; margin: var(--space-5) 0 0; padding: 0; list-style: none; }
-    /* Logo plate: swap the <span> for an <img alt="Firm name"> when the artwork arrives. */
-    /* Amber is a placeholder fill so the logo areas read in review; it is not a style-guide color. Change --ic-placeholder to swap it. */
     .ic-logo{ --ic-placeholder: #FFBF00; display: grid; place-items: center; aspect-ratio: 1 / 1; padding: 4px; text-align: center;
       background: var(--ic-placeholder); border: 0; border-radius: var(--radius-md); }
     .ic-logo span{ font-size: 10px; font-weight: 600; line-height: 1.3; color: var(--pc-black); }
     .ic-logo img{ display: block; max-width: 100%; max-height: 56px; width: auto; height: auto; object-fit: contain; }
-    /* Logo tile once the artwork is in: no amber, the logo fills the tile (padding keeps it off the edges). */
+    /* Logo tile: transparent, the logo fills it with 8px of padding. */
     .ic-logo.has-img{ background: transparent; padding: 8px; }
     .ic-logo.has-img img{ max-width: 100%; max-height: 100%; }
-    /* Land Pro (259 x 194) is taller for its width than Atkins (225 x 150). Both fill the cell width, so 89% width (150/225 x 259/194) gives Land Pro the same rendered height as Atkins at every breakpoint. */
-    .ic-logo.has-img.ic-logo--lp img{ max-width: 89%; }
+    .ic-logo.has-img.ic-logo--lp img{ max-width: 92%; }
+    /* Land Pro and The Atkins Group run 15% smaller than the other logos at every width and stay matched to each other: max-width in width-limited cells, max-height in height-limited ones. */
+    .ic-logo.has-img.ic-logo--lp img{ max-width: 78.2%; max-height: 85%; }
+    .ic-logo.has-img.ic-logo--ag img{ max-width: 85%; max-height: 85%; }
     @media (max-width: 1023px){ .ic-united{ grid-template-columns: minmax(0, 1fr); gap: var(--space-6); } }
-    @media (max-width: 767px){ .ic-united h2{ font-size: 26px; } .internal-wrap .ic-united p{ font-size: 15px; } }
-    @media (max-width: 359px){ .ic-united h2{ font-size: 24px; } .internal-wrap .ic-united p{ font-size: 14px; } }
     /* ---- Voices from Our Partner Firms: the careers.html Growing Together band ---- */
     .ic-vband{ background: var(--pc-navy); padding: var(--space-8) 0; }
     .ic-vwrap{ max-width: var(--site); margin: 0 auto; padding: 0 var(--rail); }
@@ -98,7 +91,7 @@
     .ic-vall:hover svg{ transform: translateX(4px); }
     .ic-vall:focus-visible{ outline: 2px solid var(--pc-blue); outline-offset: 3px; }
     @media (prefers-reduced-motion: reduce){ .ic-vcard:hover .ic-vpic img, .ic-vall:hover svg{ transform: none; } }
-    /* -- HERO (the service-page hero from crop-insurance.html): still photo, navy wash from the left, copy bottom-left, two calls to action, then a PC Black band of three columns that reads as the hero's foot. -- */
+    /* -- HERO (the service-page hero from crop-insurance.html): still photo, navy wash from the left, copy bottom-left, one call to action. -- */
     .ic-hero{ position: relative; height: 620px; display: flex; align-items: flex-end; overflow: hidden; background: var(--pc-black); color: var(--pc-white); }
     .ic-hero-img{ position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 50%; }
     .ic-hero::before{ content: ""; position: absolute; inset: 0; z-index: 1;
@@ -112,11 +105,6 @@
     .ic-actions{ display: flex; flex-wrap: wrap; gap: var(--space-3); margin-top: var(--space-8); }
     .ic-btn-line{ background: transparent; color: var(--pc-white); border-color: rgba(255,255,255,.6); }
     .ic-btn-line:hover{ border-color: var(--pc-white); }
-    @media (max-width: 767px){
-      .ic-hero-title{ font-size: 34px; line-height: 1.12; }
-      .ic-lead{ font-size: 15px; line-height: 1.6; }
-    }
-    @media (max-width: 359px){ .ic-hero-title{ font-size: 30px; } .ic-lead{ font-size: 14px; } }
     /* -- CTA BAR + VIDEO THEATER (ported from crop-insurance.html) -- */
     /* CTA BAR: hidden while the hero's buttons show; once they pass under the header a slim PC
        Black bar slides down from under it and stays to the end of the page. The script toggles
@@ -362,6 +350,97 @@
       .internal-wrap .ic-body p{ font-size: 14px; }
       .ic-body h2{ font-size: 24px; }
     }
+    /* SMALL-WIDTH TYPE SCALE (site-wide, same as about.html and the service pages). Kept LAST in this block so it wins
+       specificity ties. 767 and below: H1 34 / 1.12, H2 26 / 1.18, body 15 / 1.6, paragraph gap 16. 359 and below: H1 30, H2 24, body 14. */
+    @media (max-width: 767px){
+      .ic-hero-title{ font-size: 34px; line-height: 1.12; }
+      .ic-lead{ font-size: 15px; line-height: 1.6; }
+      .ic-united h2, .ic-vhead h2{ font-size: 26px; line-height: 1.18; }
+      .internal-wrap .ic-united p, .ic-vhead p{ font-size: 15px; line-height: 1.6; }
+      /* The hero pill scales with the body, x 0.9375 (same step culture.html uses). */
+      .ic-actions .btn{ font-size: 15px; padding: 13.125px 22.5px; }
+    }
+    @media (max-width: 359px){
+      .ic-hero-title{ font-size: 30px; }
+      .ic-lead{ font-size: 14px; }
+      .ic-united h2, .ic-vhead h2{ font-size: 24px; }
+      .internal-wrap .ic-united p, .ic-vhead p{ font-size: 14px; }
+      .ic-actions .btn{ font-size: 13px; padding: 11.375px 19.5px; }
+    }
+    /* 320-1279: story-card job titles are visually hidden (name and firm stay); they remain in the accessibility tree. Every range below is closed at both ends so it cannot leak into a neighboring range. */
+    @media (min-width: 320px) and (max-width: 1279px){
+      .ic-vrole{ position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; }
+    }
+    /* 640-1023: the stacked photo is 16:9 (3:2 below 640). */
+    @media (min-width: 640px) and (max-width: 1023px){
+      .ic-united-photo{ aspect-ratio: 16 / 9; }
+    }
+    /* 640-899: firm logos four across (three rows) in 3:2 cells. */
+    @media (min-width: 640px) and (max-width: 899px){
+      .ic-logos{ grid-template-columns: repeat(4, minmax(0, 1fr)); }
+      .ic-logo{ aspect-ratio: 3 / 2; }
+      /* 32px above the logo block, 48px of section padding below it. */
+      .ic-firms{ margin-top: var(--space-6); }
+      .internal-wrap{ padding-bottom: var(--space-7); }
+      /* Land Pro and Agribusiness swap places (8th and 12th). Items 1-7 keep order 0. Visual order only; logos are not focusable. */
+      .ic-logos > li:nth-child(8){ order: 12; }
+      .ic-logos > li:nth-child(9){ order: 9; }
+      .ic-logos > li:nth-child(10){ order: 10; }
+      .ic-logos > li:nth-child(11){ order: 11; }
+      .ic-logos > li:nth-child(12){ order: 8; }
+    }
+    /* 640-899: story cards three across (three, then two). */
+    @media (min-width: 640px) and (max-width: 899px){
+      .ic-vgrid{ grid-template-columns: repeat(3, minmax(0, 1fr)); row-gap: var(--space-6); }
+    }
+    /* 640-767 hero: crop anchored to the right edge so the wall signs sit above the copy and the Landmark sign sits behind its darkest part. */
+    @media (min-width: 640px) and (max-width: 767px){
+      .ic-hero-img{ object-position: 100% 50%; }
+      /* 48px section padding above United by Shared Values. */
+      .internal-wrap{ padding-top: var(--space-7); }
+    }
+    /* 320-639: firm logos three across in 3:2 cells, 16px apart; story cards two across; hero cropped to the right edge as at 640-767. */
+    @media (min-width: 320px) and (max-width: 639px){
+      .ic-hero-img{ object-position: 100% 50%; }
+      .ic-logos{ grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-4); }
+      .ic-logo{ aspect-ratio: 3 / 2; }
+      .ic-firms{ margin-top: var(--space-6); }
+      .ic-vgrid{ grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: var(--space-6); }
+      /* Three-across order: Murray Wise swaps with Value Midwest, Land Pro with Agribusiness, The Atkins Group with 1 Stop Realty. Items 1-4 keep order 0; 5-12 are numbered outright. */
+      .ic-logos > li:nth-child(7){ order: 5; }
+      .ic-logos > li:nth-child(6){ order: 6; }
+      .ic-logos > li:nth-child(5){ order: 7; }
+      .ic-logos > li:nth-child(12){ order: 8; }
+      .ic-logos > li:nth-child(10){ order: 9; }
+      .ic-logos > li:nth-child(9){ order: 10; }
+      .ic-logos > li:nth-child(11){ order: 11; }
+      .ic-logos > li:nth-child(8){ order: 12; }
+    }
+    /* 320-479: the hero eyebrow is visually hidden; it remains in the accessibility tree. */
+    @media (min-width: 320px) and (max-width: 479px){
+      .ic-hero .hp-eyebrow{ position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; border: 0; }
+    }
+    /* 320-399: logos two across (six rows). Swaps: United with Mid Continent, Murray Wise with Value Midwest, 1 Stop with Land Pro, Landmark with 1 Stop; every item is numbered outright. Story-card name is 17px at 359 and below. */
+    @media (min-width: 320px) and (max-width: 399px){
+      .ic-logos{ grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .ic-united-photo{ min-height: 0; }
+      .ic-logos > li:nth-child(n){ order: 0; }
+      .ic-logos > li:nth-child(1){ order: 1; }
+      .ic-logos > li:nth-child(3){ order: 3; }
+      .ic-logos > li:nth-child(4){ order: 4; }
+      .ic-logos > li:nth-child(9){ order: 9; }
+      .ic-logos > li:nth-child(11){ order: 8; }
+      .ic-logos > li:nth-child(12){ order: 12; }
+      .ic-logos > li:nth-child(2){ order: 6; }
+      .ic-logos > li:nth-child(5){ order: 7; }
+      .ic-logos > li:nth-child(6){ order: 2; }
+      .ic-logos > li:nth-child(7){ order: 5; }
+      .ic-logos > li:nth-child(8){ order: 10; }
+      .ic-logos > li:nth-child(10){ order: 11; }
+    }
+    @media (min-width: 320px) and (max-width: 359px){
+      .ic-vname{ font-size: 17px; margin-top: var(--space-3); }
+    }
   </style>
 </head>
 
@@ -428,7 +507,7 @@
 
   <!-- ================= PAGE CONTENT — Industry Collaboration ================= -->
   <main class="internal-body" aria-label="Page content">
-    <!-- HERO (service-page style). The page's original H1 and content below are untouched for now. The hero heading is the page h1. -->
+    <!-- HERO (service-page style). The hero heading is the page h1. -->
     <section class="ic-hero" id="overview" aria-labelledby="ic-hero-h">
       <img class="ic-hero-img" src="./hero-images/ic-hero-wall-b.jpg" alt="Wall of framed signs from the firms that joined Peoples Company, including Murray Wise Associates, Landmark Ag Capital, Value Midwest, and Midwest Land Company" decoding="async" />
       <div class="ic-hero-in">
@@ -452,7 +531,7 @@
           <p>These acquisitions were a way of creating a partnership of shared values and complementary strengths. Each firm that joined Peoples Company brought not only their client relationships and market knowledge, but also their own legacy of service to landowners. Together, these combined histories now represent Peoples Company in serving farmland owners throughout the US. When landowners work with Peoples Company today, they benefit from the depth of Peoples Company&rsquo;s relationships and the resources of a national platform, while still receiving the personalized, relationship-driven service that has always defined great farmland professionals.</p>
           </div>
           <figure class="ic-united-photo">
-            <span class="ic-ph-tag">Image placeholder: Values and team connection</span>
+            <img src="./ic-united-values.jpg" alt="Peoples Company team members gathered around a conference table with laptops and papers, one colleague joining by video on the wall screen" loading="lazy" decoding="async" />
           </figure>
         </div>
         <div class="ic-firms">
@@ -466,7 +545,7 @@
             <li class="ic-logo has-img"><img src="./partner-logos/mid-continent-properties.svg" alt="Mid Continent Properties" loading="lazy" decoding="async" /></li>
             <li class="ic-logo has-img"><img src="./partner-logos/murray-wise-associates.png" alt="Murray Wise Associates" loading="lazy" decoding="async" /></li>
             <li class="ic-logo has-img ic-logo--lp"><img src="./partner-logos/land-pro.png" alt="Land Pro, LLC" loading="lazy" decoding="async" /></li>
-            <li class="ic-logo has-img"><img src="./partner-logos/the-atkins-group.jpg" alt="The Atkins Group, farm management division" loading="lazy" decoding="async" /></li>
+            <li class="ic-logo has-img ic-logo--ag"><img src="./partner-logos/the-atkins-group.jpg" alt="The Atkins Group, farm management division" loading="lazy" decoding="async" /></li>
             <li class="ic-logo has-img"><img src="./partner-logos/1-stop-realty.png" alt="1 Stop Realty, Inc." loading="lazy" decoding="async" /></li>
             <li class="ic-logo has-img"><img src="./partner-logos/landmark-ag-capital.png" alt="Landmark Ag Capital, LLC" loading="lazy" decoding="async" /></li>
             <li class="ic-logo has-img"><img src="./partner-logos/agribusiness-trading-group.png" alt="Agribusiness Trading Group" loading="lazy" decoding="async" /></li>
@@ -1248,11 +1327,7 @@
       if(x){ x.addEventListener("click", minimize); }
       if(reopen){ reopen.addEventListener("click", restore); }
 
-      /* Start minimized at <=1279px. The card is viewport-fixed bottom-right, and from
-         1279 down it lands on top of the footer's right-hand nav columns (it was hiding
-         National Land Values / Case Studies / Newsletters / Blog). Auto-minimize only —
-         never auto-restores, so once the visitor opens the handle it stays open, and a
-         toast never pops itself back open mid-resize. */
+      /* Start minimized at <=1279px, where the fixed card overlaps the footer's right-hand nav columns. Auto-minimize only; it never auto-restores, so it does not pop open mid-resize. */
       var TOAST_NARROW = 1279, userChose = false;
       function narrowCheck(){
         if(window.innerWidth <= TOAST_NARROW && !userChose){ setMinimized(true, false); }
