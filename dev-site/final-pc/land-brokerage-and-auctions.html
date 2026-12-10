@@ -1219,7 +1219,7 @@
         <h2 class="ea-h2" id="lb-auc-h">Maximizing Sales Prices With Auctions</h2>
         <p class="ea-p">A farmland auction, when executed professionally, can be the ultimate solution and value creator for landowners when they decide to sell. A lot goes into a farmland auction compared to a traditional listing and getting the details right is absolutely critical to the success of the sale.</p>
         <div class="lb-auc-btns">
-          <button class="btn ea-btn-line ea-btn-ic lb-btn" type="button" data-theater-open><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg>Watch the Auction Video</button>
+          <button class="btn ea-btn-line ea-btn-ic lb-btn" type="button" data-theater-open data-vimeo="1254096802" data-vimeo-hash="8cd8c622ee" data-title="Options for Selling Farmland"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg>Watch the Auction Video</button>
           <a class="btn btn-primary lb-btn" href="./auction-platform.html">Explore Auction Platform</a>
         </div>
       </div>
@@ -2196,8 +2196,9 @@
       var dlg = document.getElementById("ea-theater");
       var opens = document.querySelectorAll("[data-theater-open]");
       if(!dlg || !opens.length) return;
-      var VID = dlg.getAttribute("data-vimeo");
-      var TITLE = "Land Brokerage & Auctions at Peoples Company";
+      var VID0 = dlg.getAttribute("data-vimeo"), HASH0 = dlg.getAttribute("data-vimeo-hash") || "", VID = VID0, HASH = HASH0;
+      var TITLE0 = "Land Brokerage & Auctions at Peoples Company", TITLE = TITLE0;
+      var capP = dlg.querySelector(".ea-stage-cap p"), capS = dlg.querySelector(".ea-stage-cap span"), CAPS0 = capS.textContent;
       var LEN = 216;
       // Sample chapter times: the real ones come from the video.
       var CHAPTERS = [
@@ -2221,7 +2222,7 @@
       function mount(){
         var brand = !!(window.Vimeo && window.Vimeo.Player);
         var f = document.createElement("iframe");
-        f.src = "https://player.vimeo.com/video/" + VID + "?autoplay=1&dnt=1" + (brand ? "&controls=0&title=0&byline=0&portrait=0" : "");
+        f.src = "https://player.vimeo.com/video/" + VID + "?autoplay=1&dnt=1" + (HASH ? "&h=" + HASH : "") + (brand ? "&controls=0&title=0&byline=0&portrait=0" : "");
         f.title = TITLE;
         f.allow = "autoplay; fullscreen; picture-in-picture";
         f.setAttribute("allowfullscreen", "");
@@ -2332,6 +2333,15 @@
       // Open: the stage grows out of the button that was pressed (the hero's, or the CTA
       // bar's) while the backdrop fades to PC Black.
       function open(src){
+        // A button may carry its own video (data-vimeo, data-vimeo-hash, data-title); otherwise the hero's film plays.
+        var own = src.getAttribute("data-vimeo");
+        VID = own || VID0;
+        HASH = own ? (src.getAttribute("data-vimeo-hash") || "") : HASH0;
+        TITLE = (own && src.getAttribute("data-title")) || TITLE0;
+        CHAPTERS[0].l = own ? TITLE : "Land Brokerage & Auctions";
+        dlg.setAttribute("aria-label", TITLE);
+        capP.textContent = TITLE;
+        capS.textContent = own ? "Press Esc to close" : CAPS0;
         var from = src.getBoundingClientRect();
         dlg.showModal();
         var to = stage.getBoundingClientRect();
