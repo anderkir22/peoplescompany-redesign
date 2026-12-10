@@ -804,17 +804,20 @@
     .lb-methods{ display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-5); margin: 0; padding: 0; list-style: none; }
     .lb-pr h4, .lb-rc h3{ margin: var(--space-3) 0 var(--space-2); font-family: var(--font-serif); font-weight: 500; font-size: var(--h4-size); line-height: 1.2; color: var(--pc-black); }
     .lb-pr p, .lb-rc p{ margin: 0; font-size: var(--body); line-height: 1.55; color: var(--pc-black); }
-    .lb-sell-grid{ display: grid; grid-template-columns: minmax(0, 1fr) 35%; grid-template-rows: auto 1fr; column-gap: var(--space-8); margin-bottom: var(--space-7); }
+    .lb-sell-grid{ display: grid; grid-template-columns: minmax(0, 1fr); margin-bottom: var(--space-7); }
     .lb-sell-grid > .ea-h2{ grid-column: 1; grid-row: 1; }
     .lb-sell-text{ grid-column: 1; grid-row: 2; }
     .lb-sell-text .ea-p{ max-width: none; }
     .lb-sell-sub{ margin: auto 0 var(--space-4); }
-    .lb-sell-text > p:nth-of-type(5){ margin-bottom: var(--space-7); }
+    .lb-sell-text > p:nth-of-type(5){ margin-bottom: 0; }
     .lb-sell-text{ display: flex; flex-direction: column; }
     .lb-sell-text > .btn{ align-self: flex-start; }
     .lb-sell-text .lb-pr{ flex: none; display: flex; flex-direction: column; gap: var(--space-5); margin-bottom: var(--space-6); }
     .lb-sell-text > .lb-sell-btn{ margin-top: auto; }
-    .lb-sell-grid > .lb-methods{ grid-column: 2; grid-row: 2; grid-template-columns: minmax(0, 1fr); gap: var(--space-4); align-content: start; }
+    /* Sale Methods: below the text, full width. Four across with the last row centered, so seven cards leave no empty slot. */
+    .lb-sell-grid > .lb-methods{ display: flex; flex-wrap: wrap; justify-content: center; gap: var(--space-5); }
+    .lb-sell-grid > .lb-methods > .lb-mt{ flex: 0 1 calc((100% - var(--space-5) * 3) / 4); }
+    .lb-sell-methods-h{ margin: var(--space-8) 0 var(--space-5); }
     .lb-sell-grid .lb-mt{ height: auto; background: var(--pc-white); border: 1px solid rgba(7,22,44,.12); box-shadow: 0 2px 8px rgba(7,22,44,.06); }
     .lb-sell-grid .lb-mt:hover{ box-shadow: 0 12px 24px rgba(7,22,44,.16); border-color: var(--pc-blue); }
     .lb-sell-grid .lb-mt::after{ display: none; }
@@ -846,6 +849,16 @@
     .lb-con .ea-p{ max-width: none; }
     .lb-con .lb-sub--c{ margin-top: var(--space-7); }
     .lb-con > .ea-h2 + .ea-p + .lb-sub--c{ margin-top: var(--space-7); }
+    /* Consulting: two half-width cards, Opinion of Value and Buy, Sell, or Hold Strategy. */
+    .lb-cons{ display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-5); margin-top: var(--space-6); }
+    .lb-cc{ padding: var(--space-6); background: var(--pc-soft-white); border: 1px solid var(--color-border); border-radius: var(--radius-lg); }
+    .lb-cc .ea-h3{ margin: 0 0 var(--space-4); }
+    .lb-cc .ea-p{ max-width: none; margin: 0; }
+    .lb-cc .ea-p + .ea-p{ margin-top: var(--space-4); }
+    .lb-cc .lb-checks{ margin-top: var(--space-4); }
+    .lb-cc .lb-checks li{ border-top-color: rgba(7,22,44,.16); font-size: var(--body); line-height: 1.55; color: var(--pc-black); }
+    .lb-cc .lb-checks strong{ font-weight: 600; }
+    @media (max-width: 1023px){ .lb-cons{ grid-template-columns: minmax(0, 1fr); } }
     .lb-con--end{ margin-top: var(--space-7); }
     .lb-con--end .btn{ margin-top: var(--space-5); }
     .lb-bsh p{ margin: 0; font-size: var(--body); line-height: 1.55; color: var(--pc-black); }
@@ -855,6 +868,8 @@
     .lb-auc .ea-p{ max-width: 72ch; margin: var(--space-5) 0 0; }
     .lb-auc-btns{ display: flex; flex-wrap: wrap; gap: var(--space-4); margin-top: var(--space-6); }
     .lb-auc .lb-btn{ margin-top: 0; }
+    /* The section is PC Navy, so the base primary hover (navy) would vanish into it: fill PC Light Blue with PC Navy text instead (8.9:1). */
+    .lb-auc .btn-primary:hover, .lb-auc .btn-primary:focus-visible{ background: var(--pc-light-blue); border-color: var(--pc-light-blue); color: var(--pc-navy); }
     .lb-auc-img{ position: absolute; top: 0; right: 0; bottom: 0; width: 55%; z-index: 0; pointer-events: none; background: var(--pc-navy); }
     .lb-auc-img::after{ content: ""; position: absolute; top: 0; right: 0; bottom: 0; left: -3px; background: linear-gradient(to right, var(--pc-navy) 0, var(--pc-navy) 3px, color-mix(in srgb, var(--pc-navy) 0%, transparent) 75%); }
     .lb-auc-img img{ display: block; width: 100%; height: 100%; object-fit: cover; transform: scaleX(-1); }
@@ -905,7 +920,8 @@
       .lb-rep-head--flip .cm-pan-ph{ order: -1; }
       .lb-sell-grid{ grid-template-columns: minmax(0, 1fr); grid-template-rows: auto; }
       .lb-sell-grid > .ea-h2, .lb-sell-text, .lb-sell-grid > .lb-methods{ grid-column: auto; grid-row: auto; }
-      .lb-sell-grid > .lb-methods{ margin-top: var(--space-6); }
+      .lb-sell-grid > .lb-methods > .lb-mt{ flex-basis: calc((100% - var(--space-5)) / 2); }
+      @media (max-width: 639px){ .lb-sell-grid > .lb-methods > .lb-mt{ flex-basis: 100%; } }
       .lb-sell-text > .lb-sell-sub{ margin-top: var(--space-7); } .lb-sell-text > .lb-sell-btn{ margin-top: 0; }
       .lb-buy-grid{ grid-template-columns: minmax(0, 1fr); grid-template-rows: auto; gap: var(--space-6); }
       .lb-buy-grid > .lb-dark, .lb-buy-grid > .lb-fillcol{ grid-column: auto; grid-row: auto; }
@@ -1151,14 +1167,8 @@
             <p class="ea-p">Farmland sells for more when buyers can see the full picture. Our pre-launch process identifies issues early, organizes the information buyers need, and positions the property for the widest qualified audience.</p>
             <p class="ea-p">Every property has a complete diligence file before launch, covering title, easements, water rights, FSA records, leases, surveys, and soils. The result is stronger offers or bids, fewer contingencies, and smoother closings.</p>
             <p class="ea-p">Your proposal explains the recommended sale method, the timeline, and how the property will be marketed.</p>
-            <h3 class="ea-h3 lb-sell-sub">Our Guiding Principles</h3>
-            <ol class="lb-pr">
-            <li><h4>Preparation</h4><p>We resolve questions before they become deal obstacles, so buyers bid and place offers with confidence.</p></li>
-            <li><h4>Reach</h4><p>Neighbors, local operators, institutional investors, and family offices each hear about the property.</p></li>
-            <li><h4>Transparency</h4><p>You receive regular updates, marketing activity reports, and a final report on buyer interest and results.</p></li>
-            </ol>
-            <a class="btn btn-primary lb-sell-btn" href="#connect">Request a Proposal</a>
           </div>
+          <h3 class="ea-h3 lb-sell-methods-h">Sale Methods</h3>
           <ul class="lb-methods lb-methods--img">
           <li class="lb-mt"><div class="lb-mt-body"><h3>Live Auction</h3><p>A public bidding event on a set date, with online simulcast. Marketing typically runs <b class="lb-dur">45-60 days</b> before the sale, and closing follows in <b class="lb-dur">30-45 days</b>.</p></div></li>
           <li class="lb-mt"><div class="lb-mt-body"><h3>Online-Only Auction</h3><p>Competitive bidding on a secure platform over a defined period, typically <b class="lb-dur">30-60 days</b>. Soft-close extensions keep bidding active until the final bid.</p></div></li>
@@ -1177,17 +1187,23 @@
         <div class="lb-con">
           <h2 class="ea-h2 lb-h2-gap" id="lb-con-h">Consulting Services</h2>
           <p class="ea-p">Every land decision starts with an accurate view of value. Our consulting services give landowners and investors a clear opinion of value and a recommended path forward: buy, sell, or hold.</p>
-          <h3 class="ea-h3 lb-sub--c">Opinion of Value</h3>
-          <p class="ea-p">A Peoples Company agent prepares an opinion of value using FarmWorth<span class="hp-reg">®</span> soil capability analysis, automated valuation modeling, and a comparable-sales database. The agent then adds local knowledge of the market, the parcel, and current buyer demand.</p>
-          <p class="ea-p">An opinion of value is not an appraisal. When a lender, court, or tax filing requires a certified valuation, our <a class="ea-link" href="./agricultural-appraisal.html">agricultural appraisal team</a> can provide one.</p>
-          <h3 class="ea-h3 lb-sub--c">Buy, Sell, or Hold Strategy</h3>
-          <p class="ea-p">The agent presents each option with the reasoning behind it, so you can decide with confidence.</p>
         </div>
-        <ul class="lb-bsh">
-          <li><div class="cm-pan-ph" aria-hidden="true"><span class="cm-pan-ph-tag">Image placeholder 442 &times; 220 px</span></div><div class="lb-bsh-body"><span class="lb-word">Buy</span><p>Where acquisition fits your goals, including target markets, price ranges, and 1031 exchange timing</p></div></li>
-          <li><div class="cm-pan-ph" aria-hidden="true"><span class="cm-pan-ph-tag">Image placeholder 442 &times; 220 px</span></div><div class="lb-bsh-body"><span class="lb-word">Sell</span><p>The best method (public listing, off-market listing, sealed bid, or auction), expected timing, and likely outcomes</p></div></li>
-          <li><div class="cm-pan-ph" aria-hidden="true"><span class="cm-pan-ph-tag">Image placeholder 442 &times; 220 px</span></div><div class="lb-bsh-body"><span class="lb-word">Hold</span><p>When waiting is the stronger choice, with options to improve income through leasing, land management, or improvements</p></div></li>
-        </ul>
+        <div class="lb-cons">
+          <div class="lb-cc">
+            <h3 class="ea-h3">Opinion of Value</h3>
+            <p class="ea-p">A Peoples Company agent prepares an opinion of value using FarmWorth<span class="hp-reg">®</span> soil capability analysis, automated valuation modeling, and a comparable-sales database. The agent then adds local knowledge of the market, the parcel, and current buyer demand.</p>
+            <p class="ea-p">An opinion of value is not an appraisal. When a lender, court, or tax filing requires a certified valuation, our <a class="ea-link" href="./agricultural-appraisal.html">agricultural appraisal team</a> can provide one.</p>
+          </div>
+          <div class="lb-cc">
+            <h3 class="ea-h3">Buy, Sell, or Hold Strategy</h3>
+            <p class="ea-p">The agent presents each option with the reasoning behind it, so you can decide with confidence.</p>
+            <ul class="lb-checks">
+              <li><strong>Buy:</strong> Where acquisition fits your goals, including target markets, price ranges, and 1031 exchange timing</li>
+              <li><strong>Sell:</strong> The best method (public listing, off-market listing, sealed bid, or auction), expected timing, and likely outcomes</li>
+              <li><strong>Hold:</strong> When waiting is the stronger choice, with options to improve income through leasing, land management, or improvements</li>
+            </ul>
+          </div>
+        </div>
         <div class="lb-con lb-con--end">
           <p class="ea-p">Sometimes the right advice is that the asset should not be sold yet. Because brokerage, appraisal, land management, and capital markets sit under one roof, our recommendation does not depend on a transaction closing.</p>
           <a class="btn btn-primary" href="#connect">Connect with Our Team</a>
@@ -1203,8 +1219,8 @@
         <h2 class="ea-h2" id="lb-auc-h">Maximizing Sales Prices With Auctions</h2>
         <p class="ea-p">A farmland auction, when executed professionally, can be the ultimate solution and value creator for landowners when they decide to sell. A lot goes into a farmland auction compared to a traditional listing and getting the details right is absolutely critical to the success of the sale.</p>
         <div class="lb-auc-btns">
-          <a class="btn btn-primary lb-btn" href="./auction-platform.html">Explore Auction Platform</a>
           <button class="btn ea-btn-line ea-btn-ic lb-btn" type="button" data-theater-open><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg>Watch the Auction Video</button>
+          <a class="btn btn-primary lb-btn" href="./auction-platform.html">Explore Auction Platform</a>
         </div>
       </div>
     </section>
@@ -1337,7 +1353,7 @@
     </section>
 
     <!-- RELATED SERVICES -->
-    <section class="ea-sec" id="platform" aria-labelledby="ea-why-h">
+    <section class="ea-sec ea-sec--soft" id="platform" aria-labelledby="ea-why-h">
       <div class="ea-wrap reveal">
         <div class="ea-head ea-head--stack">
           <div>
@@ -1383,7 +1399,7 @@
     </section>
 
     <!-- ARTICLES -->
-    <section class="ea-sec ea-sec--soft" id="insights" aria-labelledby="ea-blog-h">
+    <section class="ea-sec" id="insights" aria-labelledby="ea-blog-h">
       <div class="ea-wrap reveal">
         <div class="ea-blog-head">
           <h2 class="ea-blog-h" id="ea-blog-h">Land Brokerage &amp; Auctions Blog Articles</h2>
@@ -1422,7 +1438,7 @@
     </section>
 
     <!-- CONTACT -->
-    <section class="ea-sec" id="connect" aria-labelledby="ea-go-h">
+    <section class="ea-sec ea-sec--soft" id="connect" aria-labelledby="ea-go-h">
       <div class="ea-wrap reveal">
         <div class="ea-contact">
           <div>
