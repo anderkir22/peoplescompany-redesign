@@ -122,6 +122,24 @@
       .ca-intro, .ca-switch{ font-size: 14px; }
     }
   </style>
+  <style>
+    /* Cookie consent banner (generic mockup). Bottom bar, PC Light Blue ground. Hidden until JS decides; stays visible without JS. */
+    .ck{ position:fixed; left:0; right:0; bottom:0; z-index:60; background:var(--pc-light-blue);
+      color:var(--text-on-light); border-top:1px solid var(--pc-medium-blue); }
+    .ck[hidden]{ display:none; }
+    .ck-in{ max-width:var(--site); margin:0 auto; padding:var(--space-4) var(--rail);
+      display:flex; align-items:center; gap:var(--space-6); flex-wrap:wrap; }
+    .ck-copy{ flex:1 1 420px; margin:0; font-size:var(--body); line-height:1.7; }
+    .ck-copy strong{ font-family:var(--font-serif); font-size:20px; font-weight:500; display:block; margin-bottom:4px; }
+    .ck-copy a{ color:var(--pc-navy); text-decoration:underline; }
+    .ck-acts{ display:flex; gap:12px; flex-wrap:wrap; }
+    .ck-acts .btn{ cursor:pointer; white-space:nowrap; }
+    .ck-acts .ck-ghost{ background:transparent; color:var(--pc-navy); border-color:var(--pc-navy); }
+    .ck-acts .ck-ghost:hover{ background:var(--pc-white); }
+    @media (max-width:767px){ .ck-in{ gap:var(--space-4); } .ck-acts{ width:100%; } .ck-acts .btn{ flex:1 1 0; white-space:normal; } }
+    /* Short windows: never let the bar cover more than the screen; scroll inside it. */
+    .ck{ max-height:100vh; overflow-y:auto; }
+  </style>
 </head>
 
 <body>
@@ -958,6 +976,27 @@
       }
       narrowCheck();
       window.addEventListener("resize", narrowCheck);
+    })();
+  </script>
+  <!-- Cookie consent banner -->
+  <section class="ck" id="ck" role="region" aria-label="Cookie consent" hidden>
+    <div class="ck-in">
+      <p class="ck-copy">We use cookies to analyze site usage and improve your experience. See our <a href="./legal.html#privacy-notice">Privacy Notice</a> for details.</p>
+      <div class="ck-acts">
+        <button type="button" class="btn ck-ghost" data-ck="rejected">Reject All</button>
+        <button type="button" class="btn btn-primary" data-ck="accepted">Accept All</button>
+      </div>
+    </div>
+  </section>
+  <script>
+    (function(){
+      var b = document.getElementById("ck"), KEY = "pc-cookie-consent";
+      try{ if(!localStorage.getItem(KEY)) b.hidden = false; }catch(e){ b.hidden = false; }
+      b.addEventListener("click", function(e){
+        var v = e.target.getAttribute("data-ck"); if(!v) return;
+        try{ localStorage.setItem(KEY, v); }catch(x){}
+        b.hidden = true;
+      });
     })();
   </script>
 </body>
