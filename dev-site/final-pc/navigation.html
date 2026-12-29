@@ -120,6 +120,27 @@
     }
     .pff-col a::before{ top: -5px; bottom: -5px; }
   </style>
+  <style>
+    /* Task 215: The Company panel shows logos only (Expo, AFO, IAA, FarmWorth, MOMK). */
+    .pcf-affil-logos .afl-h{ position: absolute; width: 1px; height: 1px; margin: 0; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+    .pcf-affil-logos{ display: flex; flex-direction: column; align-items: center; justify-content: center; }
+    .afl-grid{ width: 100%; align-items: center; justify-items: center; }
+    .afl-item{ width: 100%; }
+    .afl-item img{ margin: auto; }
+    .afl-grid{ display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 32px; }
+    .afl-item{ display: flex; align-items: center; justify-content: center; min-height: 60px; box-sizing: border-box; border-bottom: 1px solid var(--color-border, rgba(7,22,44,.12)); text-decoration: none; }
+    .afl-item img{ display: block; max-height: 22px; max-width: 60%; width: auto; object-fit: contain; transition: opacity .15s ease; }
+    .afl-item[aria-label="Land Investment Expo"] img{ max-height: 28px; }
+    .afl-item[aria-label="FarmWorth"] img{ max-height: 30px; }
+    .afl-item[aria-label="International Ag Alliance"] img{ max-height: 52px; }
+    .afl-grid > .afl-item:nth-child(n+3){ padding-top: 16px; }
+    .afl-grid > .afl-item:nth-child(3), .afl-grid > .afl-item:nth-child(4){ padding-bottom: 16px; }
+    .pcf-col .afl-grid > .afl-item{ display: flex; align-items: center; justify-content: center; align-self: stretch; }
+    .afl-grid > .afl-item:nth-child(-n+2){ min-height: 0; padding-bottom: 16px; }
+    .afl-grid > .afl-item:last-child{ min-height: 0; }
+    .afl-item:hover img{ opacity: .7; }
+    .afl-grid > .afl-item:last-child{ grid-column: 1 / -1; border-bottom: 0; }
+  </style>
 </head>
 
 <body>
@@ -503,12 +524,14 @@
           return '<div class="pcf-col pcf-kpicol"><h4>'+esc(c.h)+'</h4><dl class="pcf-kpis">'+k+'</dl></div>';
         }
         if(c.affil){
-          return '<div class="pcf-col pcf-notecol pcf-affil"><div class="af-opt af-b af-bv"><div class="af-frame"><h4>Our Affiliations</h4>'
-            + '<div class="af-rowb"><img class="af-logo" src="../assets/expo.png" alt="" /><span class="af-t">Annual farmland investment conference.</span><a class="af-go" href="./land-investment-expo.html">Visit &rsaquo;</a></div>'
-            + '<div class="af-rowb"><img class="af-logo" src="../assets/afo.png" alt="" /><span class="af-t">Weekly landowner news and analysis.</span><a class="af-go" href="./american-farmland-owner.html">Visit &rsaquo;</a></div>'
-            + '<div class="af-rowb"><img class="af-logo af-vert" src="../assets/iaa-vertical.png" alt="" /><span class="af-t">Global coalition of ag land firms.</span><a class="af-go" href="./international-ag-alliance.html">Visit &rsaquo;</a></div>'
-            + '<div class="af-rowb"><img class="af-logo" src="../assets/farmworth-affil.webp" alt="" /><span class="af-t">Proprietary farmland data platform.</span><a class="af-go" href="#sign-in" data-open-dialog="signIn" aria-haspopup="dialog" aria-label="Visit FarmWorth">Visit &rsaquo;</a></div>'
-            + '</div></div></div>';
+          function lg(href, img, name, extra){ return '<a class="afl-item" href="'+href+'" aria-label="'+name+'"'+(extra||'')+'><img src="'+img+'" alt="'+name+'" /></a>'; }
+          return '<div class="pcf-col pcf-notecol pcf-affil pcf-affil-logos"><h4 class="afl-h">Our Affiliations</h4><div class="afl-grid">'
+            + lg('./land-investment-expo.html','../assets/expo-pc-black.png','Land Investment Expo')
+            + lg('./american-farmland-owner.html','../assets/afo-pc-black.png','American Farmland Owner')
+            + lg('./international-ag-alliance.html','../assets/iaa-stacked-pc-black.png','International Ag Alliance')
+            + lg('#sign-in','../assets/farmworth-affil.webp','FarmWorth',' data-open-dialog="signIn" aria-haspopup="dialog"')
+            + lg('https://mapofmykingdom.com/','../assets/momk-wordmark-pc-black.png','Map of My Kingdom',' target="_blank" rel="noopener noreferrer"')
+            + '</div></div>';
         }
         if(c.note){
           return '<div class="pcf-col pcf-notecol"><p>'+esc(c.note)+'</p></div>';
