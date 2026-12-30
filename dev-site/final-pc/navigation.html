@@ -121,29 +121,26 @@
     .pff-col a::before{ top: -5px; bottom: -5px; }
   </style>
   <style>
-    /* Task 215: The Company panel shows logos only (Expo, AFO, IAA, FarmWorth, MOMK). */
-    .pcf-affil-logos .afl-h{ position: absolute; width: 1px; height: 1px; margin: 0; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-    .pcf-affil-logos{ display: flex; flex-direction: column; align-items: center; justify-content: center; }
-    .afl-grid{ width: 100%; align-items: center; justify-items: center; }
-    .afl-item{ width: 100%; }
-    .afl-item img{ margin: auto; }
-    .afl-grid{ display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 32px; }
-    .afl-item{ display: flex; align-items: center; justify-content: center; min-height: 60px; box-sizing: border-box; border-bottom: 1px solid var(--color-border, rgba(7,22,44,.12)); text-decoration: none; }
-    .afl-item img{ display: block; max-height: 22px; max-width: 60%; width: auto; object-fit: contain; transition: opacity .15s ease; }
-    .afl-item[aria-label="Land Investment Expo"] img{ max-height: 28px; }
+    /* Task 215: The Company panel shows logos only, one column under the "Our Platform" heading. */
+    /* Match the link-style column headings (FIND OUT MORE etc.), which render at the .pcf-col a size. */
+    .pcf-affil-logos > h4{ font-size: 11px; }
+    .pcf-affil-logos .afl-grid{ display: grid; grid-template-columns: minmax(0, 1fr); gap: 0; width: 100%; }
+    .afl-item{ display: flex; align-items: center; justify-content: center; min-height: 60px; padding: 16px 0; box-sizing: border-box; text-decoration: none; }
+    .afl-item img{ display: block; margin: auto; max-height: 22px; max-width: 60%; width: auto; object-fit: contain; transition: opacity .15s ease; }
+    .afl-item[aria-label="Land Investment Expo"] img{ max-height: 48px; }
     .afl-item[aria-label="FarmWorth"] img{ max-height: 30px; }
-    .afl-item[aria-label="International Ag Alliance"] img{ max-height: 52px; }
-    .afl-grid > .afl-item:nth-child(n+3){ padding-top: 16px; }
-    .afl-grid > .afl-item:nth-child(3), .afl-grid > .afl-item:nth-child(4){ padding-bottom: 16px; }
-    .pcf-col .afl-grid > .afl-item{ display: flex; align-items: center; justify-content: center; align-self: stretch; }
-    .afl-grid > .afl-item:nth-child(-n+2){ min-height: 0; padding-bottom: 16px; }
-    .afl-grid > .afl-item:last-child{ min-height: 0; }
-    .afl-item:hover img{ opacity: .7; }
+    .afl-item[aria-label="International Ag Alliance"] img{ max-height: 26px; }
+    .afl-grid > .afl-item:first-child{ padding-top: 0; }
+    .afl-grid > .afl-item:last-child{ padding-bottom: 0; }
+    .pcf-mega .pcf-affil-logos{ grid-column: span 1; }
+    /* Hover recolors the logo to #316F96 (SVG filter keeps each logo's own alpha, so any file works). */
+    .afl-item:hover img, .afl-item:focus-visible img{ filter: url(#aflHoverBlue); }
     .afl-grid > .afl-item:last-child{ grid-column: 1 / -1; border-bottom: 0; }
   </style>
 </head>
 
 <body>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><filter id="aflHoverBlue" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0 0 0 0 0.1922  0 0 0 0 0.4353  0 0 0 0 0.5882  0 0 0 1 0"/></filter></svg>
   <!-- ================= HEADER ================= -->
   <header class="pcf">
     <div class="pcf-inner">
@@ -525,10 +522,10 @@
         }
         if(c.affil){
           function lg(href, img, name, extra){ return '<a class="afl-item" href="'+href+'" aria-label="'+name+'"'+(extra||'')+'><img src="'+img+'" alt="'+name+'" /></a>'; }
-          return '<div class="pcf-col pcf-notecol pcf-affil pcf-affil-logos"><h4 class="afl-h">Our Affiliations</h4><div class="afl-grid">'
-            + lg('./land-investment-expo.html','../assets/expo-pc-black.png','Land Investment Expo')
+          return '<div class="pcf-col pcf-notecol pcf-affil pcf-affil-logos"><h4>Our Platform</h4><div class="afl-grid">'
+            + lg('./land-investment-expo.html','../assets/expo-logo-pc-black.png','Land Investment Expo')
             + lg('./american-farmland-owner.html','../assets/afo-pc-black.png','American Farmland Owner')
-            + lg('./international-ag-alliance.html','../assets/iaa-stacked-pc-black.png','International Ag Alliance')
+            + lg('./international-ag-alliance.html','../assets/iaa-pc-black.png','International Ag Alliance')
             + lg('#sign-in','../assets/farmworth-affil.webp','FarmWorth',' data-open-dialog="signIn" aria-haspopup="dialog"')
             + lg('https://mapofmykingdom.com/','../assets/momk-wordmark-pc-black.png','Map of My Kingdom',' target="_blank" rel="noopener noreferrer"')
             + '</div></div>';
@@ -677,6 +674,12 @@
         });
         li.addEventListener("mouseenter", function(){ setOpen(li); });
         li.addEventListener("mouseleave", function(){ setOpen(locked); });
+      });
+
+      // TEMPORARY (design work): The Company panel starts open and locked. Delete this block to restore.
+      items.forEach(function(li){
+        var b = btnOf(li);
+        if(b && /the company/i.test(b.textContent)){ locked = li; setOpen(li); }
       });
 
       document.addEventListener("keydown", function(e){
